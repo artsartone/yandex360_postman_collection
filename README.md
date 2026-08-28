@@ -37,8 +37,6 @@
 | `yandex_caldav.postman_collection.json` | Коллекция запросов Яндекс Календаря CalDAV (15 запросов, 4 папки) |
 | `yandex_caldav.postman_environment.json` | Окружение Яндекс Календаря CalDAV (6 переменных) |
 
-> Файлы `Yandex360_cloud-api.*` — более ранняя частичная заготовка, к этим коллекциям не относятся.
-
 ## Как импортировать (для каждой коллекции)
 
 1. Postman → **Import** → перетащите пару файлов `*_collection.json` и `*_environment.json`.
