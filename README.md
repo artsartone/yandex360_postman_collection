@@ -36,7 +36,6 @@
 | `yandex_messenger_api.postman_environment.json` | Окружение Яндекс Мессенджера (2 переменные) |
 | `yandex_caldav.postman_collection.json` | Коллекция запросов Яндекс Календаря CalDAV (15 запросов, 4 папки) |
 | `yandex_caldav.postman_environment.json` | Окружение Яндекс Календаря CalDAV (6 переменных) |
-| `_raw/` | Исходная документация (`llms-full.txt`, OpenAPI-спека и др.), из которой всё сгенерировано |
 
 > Файлы `Yandex360_cloud-api.*` — более ранняя частичная заготовка, к этим коллекциям не относятся.
 
