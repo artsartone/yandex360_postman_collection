@@ -1,0 +1,1285 @@
+{
+  "info": {
+    "_postman_id": "deb526ba-b7e1-457e-88ed-bbc35f01d581",
+    "name": "Яндекс Мессенджер Bot API",
+    "description": "Коллекция запросов к **Bot API Мессенджера Яндекс 360**, собранная из официальной документации https://yandex.ru/dev/messenger/doc/ru/ .\n\n### Хост\n`{{baseUrl}}` = `https://botapi.messenger.yandex.net/bot/v1`\n\n### Авторизация\nВсе операции выполняются от лица бота по OAuth-токену: заголовок `Authorization: OAuth {{oauthToken}}` — настроено на уровне коллекции.\n\n### Типы тела запроса\n- большинство методов — `application/json` (raw body);\n- отправка файлов/изображений/альбомов — `multipart/form-data` (поле файла нужно выбрать вручную во вкладке Body → form-data);\n- некоторые GET-методы принимают параметры в query-строке.\n\n### Параметры\nНеобязательные query-параметры и поля form-data по умолчанию отключены. Тела JSON приведены примерами из документации; какие поля обязательны — указано в описании запроса.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "OAuth {{oauthToken}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://botapi.messenger.yandex.net/bot/v1"
+    },
+    {
+      "key": "oauthToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Бот (self)",
+      "item": [
+        {
+          "name": "Получение информации о боте",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/self/get",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "self",
+                "get"
+              ]
+            },
+            "description": "Метод позволяет получить основную информацию о текущем боте: его идентификатор, логин, отображаемое имя, описание и URL вебхука.\n\n`GET https://botapi.messenger.yandex.net/bot/v1/self/get`"
+          },
+          "response": []
+        },
+        {
+          "name": "Обновление информации о боте",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/self/update/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "self",
+                "update"
+              ]
+            },
+            "description": "Метод позволяет обновить URL вебхука и настройки получения событий для текущего бота.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/self/update/`\n\n**Параметры тела запроса (JSON):**\n\n- `webhook_url` `URL или null` _(необязательный)_ — URL для получения обновлений. Передайте `null`, чтобы сбросить вебхук\n\n- `settings` `object` _(необязательный)_ — Настройки получения событий",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"webhook_url\": \"https://my-service.ru/bot_webhook\",\n  \"settings\": {\n    \"get_reactions\": true,\n    \"get_members_changed\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Чаты и каналы",
+      "item": [
+        {
+          "name": "Получение списка чатов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chats/get/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chats",
+                "get"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true,
+                  "description": "[необязательный] Максимальное количество чатов в ответе"
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Смещение для пагинации"
+                }
+              ]
+            },
+            "description": "Метод возвращает список чатов и каналов, в которых бот является участником.\n\n`GET https://botapi.messenger.yandex.net/bot/v1/chats/get/`\n\n**Query-параметры:**\n\n- `limit` `integer` _(необязательный)_ — Максимальное количество чатов в ответе\n\n- `offset` `string` _(необязательный)_ — Смещение для пагинации"
+          },
+          "response": []
+        },
+        {
+          "name": "Получение информации о чате или канале",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chats/getChat/?chat_id=0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chats",
+                "getChat"
+              ],
+              "query": [
+                {
+                  "key": "chat_id",
+                  "value": "0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9",
+                  "disabled": false,
+                  "description": "[обязательный] ID чата, канала или приватного чата"
+                }
+              ]
+            },
+            "description": "Метод возвращает подробную информацию о чате или канале, включая список реакций, которые можно ставить на сообщения в этом чате.\n\n`GET https://botapi.messenger.yandex.net/bot/v1/chats/getChat/`\n\n**Query-параметры:**\n\n- `chat_id` `string` _(обязательный)_ — ID чата, канала или приватного чата"
+          },
+          "response": []
+        },
+        {
+          "name": "Создание чата или канала",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chats/create/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chats",
+                "create"
+              ]
+            },
+            "description": "Метод позволяет создавать чат или канал, добавлять его описание и иконку, назначать администраторов, добавлять участников (для чата) или подписчиков (для канала).\n\n`POST https://botapi.messenger.yandex.net/bot/v1/chats/create/`\n\n**Параметры тела запроса (JSON):**\n\n- `name` `string` _(обязательный)_ — Название чата (канала)\n\n- `description` `string` _(обязательный)_ — Описание чата (канала)\n\n- `avatar_url` `string` _(необязательный)_ — Иконка чата (канала)\n\n- `admins` `User[]` _(необязательный)_ — Список администраторов чата (канала)\n\n- `members` `User[]` _(необязательный)_ — Список участников чата\n\n- `channel` `boolean` _(необязательный)_ — Флаг для создания канала вместо чата\n\n- `subscribers` `User[]` _(необязательный)_ — Список подписчиков канала\n\n- `public` `boolean` _(необязательный)_ — Флаг для создания публичного чата со ссылкой-приглашением",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Поздравляем Аню\",\n  \"description\": \"Чат в честь дня рождения\",\n  \"members\": [\n    {\n      \"login\": \"anya@example.org\"\n    },\n    {\n      \"login\": \"masha@example.org\"\n    },\n    {\n      \"login\": \"petya@example.org\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Управление участниками чата или канала",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chats/updateMembers/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chats",
+                "updateMembers"
+              ]
+            },
+            "description": "Метод позволяет добавлять и удалять участников в чат, добавлять и удалять подписчиков канала, а также назначать администраторов чата или канала.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/chats/updateMembers/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(обязательный)_ — ID чата (канала)\n\n- `members` `User[]` _(необязательный)_ — Список пользователей, которых нужно сделать участниками чата\n\n- `admins` `User[]` _(необязательный)_ — Список пользователей, которых нужно сделать администраторами чата (канала)\n\n- `subscribers` `User[]` _(необязательный)_ — Список пользователей, которых нужно сделать подписчиками канала\n\n- `remove` `User[]` _(необязательный)_ — Список пользователей, которых нужно удалить из чата (канала)\n\n- `send_members_updated_notifications` `boolean` _(необязательный)_ — Отправлять ли участникам чата системные уведомления об изменении состава чата",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"example\",\n  \"members\": [],\n  \"admins\": [],\n  \"subscribers\": [],\n  \"remove\": [],\n  \"send_members_updated_notifications\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получение списка участников чата",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chats/getMembers/?chat_id=0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chats",
+                "getMembers"
+              ],
+              "query": [
+                {
+                  "key": "chat_id",
+                  "value": "0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9",
+                  "disabled": false,
+                  "description": "[обязательный] ID чата или канала"
+                },
+                {
+                  "key": "role",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Фильтр по роли участника"
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true,
+                  "description": "[необязательный] Максимальное количество участников в ответе"
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Смещение для пагинации"
+                }
+              ]
+            },
+            "description": "Метод возвращает список участников чата или канала с возможностью фильтрации по роли.\n\n`GET https://botapi.messenger.yandex.net/bot/v1/chats/getMembers/`\n\n**Query-параметры:**\n\n- `chat_id` `string` _(обязательный)_ — ID чата или канала\n\n- `role` `string` _(необязательный)_ — Фильтр по роли участника\n\n- `limit` `integer` _(необязательный)_ — Максимальное количество участников в ответе\n\n- `offset` `string` _(необязательный)_ — Смещение для пагинации"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Пользователи",
+      "item": [
+        {
+          "name": "Получение ссылок на пользователя",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/getUserLink?login=userlogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "getUserLink"
+              ],
+              "query": [
+                {
+                  "key": "login",
+                  "value": "userlogin",
+                  "disabled": false,
+                  "description": "[обязательный] Логин пользователя"
+                }
+              ]
+            },
+            "description": "Метод позволяет получить ссылки, по которым можно открыть диалог (приватный чат) с пользователем или позвонить ему.\n\n`GET https://botapi.messenger.yandex.net/bot/v1/users/getUserLink`\n\n**Query-параметры:**\n\n- `login` `string` _(обязательный)_ — Логин пользователя"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Сообщения",
+      "item": [
+        {
+          "name": "Отправка текстового сообщения",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/sendText/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "sendText"
+              ]
+            },
+            "description": "Метод позволяет создавать текстовые сообщения, настраивать их параметры и отправлять в чат. Для каждого сообщения можно указать, помечается ли оно важным, является ли ответом на другое сообщение или входит в состав треда, нужно ли отключить уведомление для сообщения или запретить открытие ссылок, а также необходимо ли вместе с сообщением формировать инлайн-кнопки для быстрых ответов.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/sendText/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата\n\n- `login` `string` _(необязательный)_ — Логин пользователя\n\n- `text` `string` _(необязательный)_ — Текст сообщения\n\n- `payload_id` `string` _(необязательный)_ — ID запроса\n\n- `message_id` `integer` _(необязательный)_ — ID сообщения для редактирования\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `important` `boolean` _(необязательный)_ — Является ли сообщение важным\n\n- `disable_web_page_preview` `boolean` _(необязательный)_ — Отключить раскрытие ссылок в сообщении\n\n- `thread_id` `integer` _(необязательный)_ — ID сообщения, под которым будет открыт тред\n\n- `inline_keyboard` `Button[]` _(необязательный)_ — **Устарело, рекомендуется использовать `suggest_buttons`.**  Массив инлайн-кнопок под сообщением, с помощью котрых можно отправить быстрый ответ\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\",\n  \"text\": \"Привет!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка индикатора набора текста",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/sendTyping/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "sendTyping"
+              ]
+            },
+            "description": "Метод отправляет в чат событие «печатает...» (typing). Его можно вызывать перед отправкой ответа, чтобы пользователь видел индикатор ввода. Таймаут 3 секунды.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/sendTyping/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — Идентификатор целевого чата\n\n- `user_id` `string` _(необязательный)_ — Идентификатор целевого пользователя (UUID)\n\n- `login` `string` _(необязательный)_ — Логин целевого пользователя\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка файла",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/sendFile/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "sendFile"
+              ]
+            },
+            "description": "Метод позволяет отправлять файлы в приватные или групповые чаты.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/sendFile/`\n\n**Поля тела (multipart/form-data):**\n\n- `chat_id` `string` _(необязательный)_ — ID чата, в который нужно отправить файл\n\n- `login` `string` _(необязательный)_ — Логин пользователя, которому нужно отправить файл\n\n- `document` `binary data` _(обязательный)_ — Содержимое файла\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)\n\n- `message_id` `integer` _(необязательный)_ — ID сообщения для редактирования\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `important` `boolean` _(необязательный)_ — Является ли сообщение важным\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "chat_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID чата, в который нужно отправить файл",
+                  "value": ""
+                },
+                {
+                  "key": "login",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Логин пользователя, которому нужно отправить файл",
+                  "value": ""
+                },
+                {
+                  "key": "document",
+                  "type": "file",
+                  "disabled": false,
+                  "description": "[обязательный] Содержимое файла",
+                  "src": []
+                },
+                {
+                  "key": "thread_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Идентификатор треда (timestamp сообщения)",
+                  "value": ""
+                },
+                {
+                  "key": "message_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID сообщения для редактирования",
+                  "value": ""
+                },
+                {
+                  "key": "reply_message_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID сообщения, на которое будет ответ",
+                  "value": ""
+                },
+                {
+                  "key": "reply_quote",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Фрагмент сообщения, на который будет ответ",
+                  "value": ""
+                },
+                {
+                  "key": "forwards",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Сообщения, которые нужно переслать в целевой чат",
+                  "value": ""
+                },
+                {
+                  "key": "disable_notification",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Нужно ли отключить уведомление",
+                  "value": ""
+                },
+                {
+                  "key": "important",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Является ли сообщение важным",
+                  "value": ""
+                },
+                {
+                  "key": "suggest_buttons",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Клавиатура с кнопками под сообщением",
+                  "value": ""
+                },
+                {
+                  "key": "action_buttons",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Кнопки действий под сообщением",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка файла по идентификатору",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/shareFile/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "shareFile"
+              ]
+            },
+            "description": "Метод позволяет отправлять ранее загруженный файл в приватные или групповые чаты по его идентификатору (`file_id`), без повторной загрузки содержимого файла. Идентификатор файла можно получить из обновлений или из ответа метода отправки файла.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/shareFile/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID чата, в который нужно отправить файл\n\n- `login` `string` _(необязательный)_ — Логин пользователя, которому нужно отправить файл\n\n- `document` `object` _(обязательный)_ — Информация о файле для отправки\n\n- `document.file_id` `string` _(обязательный)_ — Идентификатор ранее загруженного файла. Значение можно взять из поля `id` объекта ##[File](https://yandex.ru/dev/messenger/doc/data-types.md#file)## в [обновлении](https://yandex.ru/dev/messenger/doc/ru/update-polling.md#priem-fajla) или из ответа метода [отправки файла](https://yandex.ru/dev/messenger/doc/ru/message-send-file.md)\n\n- `filename` `string` _(необязательный)_ — Имя файла\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)\n\n- `message_id` `integer` _(необязательный)_ — ID сообщения для редактирования\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `important` `boolean` _(необязательный)_ — Является ли сообщение важным\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\",\n  \"document\": {\n    \"file_id\": \"<file_id>\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получение файла",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/getFile/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "getFile"
+              ]
+            },
+            "description": "Метод позволяет получать файлы, которые были отправлены в чаты.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/getFile/`\n\n**Поля тела (multipart/form-data):**\n\n- `file_id` `string` _(обязательный)_ — ID файла",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file_id",
+                  "type": "text",
+                  "disabled": false,
+                  "description": "[обязательный] ID файла",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка изображения",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/sendImage/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "sendImage"
+              ]
+            },
+            "description": "Метод позволяет отправлять изображения в приватные или групповые чаты.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/sendImage/`\n\n**Поля тела (multipart/form-data):**\n\n- `chat_id` `string` _(необязательный)_ — ID чата, в который нужно отправить изображение\n\n- `login` `string` _(необязательный)_ — Логин пользователя, которому нужно отправить изображение\n\n- `image` `binary data` _(обязательный)_ — Содержимое файла с изображением\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)\n\n- `message_id` `integer` _(необязательный)_ — ID сообщения для редактирования\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `important` `boolean` _(необязательный)_ — Является ли сообщение важным\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "chat_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID чата, в который нужно отправить изображение",
+                  "value": ""
+                },
+                {
+                  "key": "login",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Логин пользователя, которому нужно отправить изображение",
+                  "value": ""
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "disabled": false,
+                  "description": "[обязательный] Содержимое файла с изображением",
+                  "src": []
+                },
+                {
+                  "key": "thread_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Идентификатор треда (timestamp сообщения)",
+                  "value": ""
+                },
+                {
+                  "key": "message_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID сообщения для редактирования",
+                  "value": ""
+                },
+                {
+                  "key": "reply_message_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID сообщения, на которое будет ответ",
+                  "value": ""
+                },
+                {
+                  "key": "reply_quote",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Фрагмент сообщения, на который будет ответ",
+                  "value": ""
+                },
+                {
+                  "key": "forwards",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Сообщения, которые нужно переслать в целевой чат",
+                  "value": ""
+                },
+                {
+                  "key": "disable_notification",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Нужно ли отключить уведомление",
+                  "value": ""
+                },
+                {
+                  "key": "important",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Является ли сообщение важным",
+                  "value": ""
+                },
+                {
+                  "key": "suggest_buttons",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Клавиатура с кнопками под сообщением",
+                  "value": ""
+                },
+                {
+                  "key": "action_buttons",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Кнопки действий под сообщением",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка изображения по идентификатору",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/shareImage/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "shareImage"
+              ]
+            },
+            "description": "Метод позволяет отправлять ранее загруженное изображение в приватные или групповые чаты по его идентификатору (`file_id`), без повторной загрузки содержимого файла. Идентификатор изображения можно получить из обновлений или из ответа метода отправки изображения.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/shareImage/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID чата, в который нужно отправить изображение\n\n- `login` `string` _(необязательный)_ — Логин пользователя, которому нужно отправить изображение\n\n- `image` `object` _(обязательный)_ — Информация об изображении для отправки\n\n- `image.file_id` `string` _(обязательный)_ — Идентификатор ранее загруженного изображения. Значение можно взять из поля `file_id` объекта ##[Image](https://yandex.ru/dev/messenger/doc/data-types.md#image)## в [обновлении](https://yandex.ru/dev/messenger/doc/ru/update-polling.md#priem-kartinki) или из ответа метода [отправки изображения](https://yandex.ru/dev/messenger/doc/ru/message-send-image.md)\n\n- `image.width` `integer` _(обязательный)_ — Ширина изображения в пикселях. Значение можно взять из поля `width` объекта ##[Image](https://yandex.ru/dev/messenger/doc/data-types.md#image)## в [обновлении](https://yandex.ru/dev/messenger/doc/ru/update-polling.md#priem-kartinki) или из ответа метода [отправки изображения](https://yandex.ru/dev/messenger/doc/ru/message-send-image.md)\n\n- `image.heightв` `integer` _(обязательный)_ — Высота изображения в пикселях. Значение можно взять из поля `height` объекта ##[Image](https://yandex.ru/dev/messenger/doc/data-types.md#image)## в [обновлении](https://yandex.ru/dev/messenger/doc/ru/update-polling.md#priem-kartinki) или из ответа метода [отправки изображения](https://yandex.ru/dev/messenger/doc/ru/message-send-image.md)\n\n- `filename` `string` _(необязательный)_ — Имя файла\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)\n\n- `message_id` `integer` _(необязательный)_ — ID сообщения для редактирования\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `important` `boolean` _(необязательный)_ — Является ли сообщение важным\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"vasya@example.org\",\n  \"image\": {\n    \"file_id\": \"<new_file_id>\",\n    \"width\": 1920,\n    \"height\": 1080\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка альбома",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/sendGallery/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "sendGallery"
+              ]
+            },
+            "description": "Метод позволяет отправлять альбомы в приватные или групповые чаты.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/sendGallery/`\n\n**Поля тела (multipart/form-data):**\n\n- `chat_id` `string` _(необязательный)_ — ID чата, в который нужно отправить альбом\n\n- `login` `string` _(необязательный)_ — Логин пользователя, которому нужно отправить альбом\n\n- `images` `binary data` _(обязательный)_ — Содержимое файлов с изображениями\n\n- `text` `string` _(необязательный)_ — Текст сообщения\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)\n\n- `message_id` `integer` _(необязательный)_ — ID сообщения для редактирования\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `important` `boolean` _(необязательный)_ — Является ли сообщение важным\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "chat_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID чата, в который нужно отправить альбом",
+                  "value": ""
+                },
+                {
+                  "key": "login",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Логин пользователя, которому нужно отправить альбом",
+                  "value": ""
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "disabled": false,
+                  "description": "[обязательный] Содержимое файлов с изображениями",
+                  "src": []
+                },
+                {
+                  "key": "text",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Текст сообщения",
+                  "value": ""
+                },
+                {
+                  "key": "thread_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Идентификатор треда (timestamp сообщения)",
+                  "value": ""
+                },
+                {
+                  "key": "message_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID сообщения для редактирования",
+                  "value": ""
+                },
+                {
+                  "key": "reply_message_id",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] ID сообщения, на которое будет ответ",
+                  "value": ""
+                },
+                {
+                  "key": "reply_quote",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Фрагмент сообщения, на который будет ответ",
+                  "value": ""
+                },
+                {
+                  "key": "forwards",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Сообщения, которые нужно переслать в целевой чат",
+                  "value": ""
+                },
+                {
+                  "key": "disable_notification",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Нужно ли отключить уведомление",
+                  "value": ""
+                },
+                {
+                  "key": "important",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Является ли сообщение важным",
+                  "value": ""
+                },
+                {
+                  "key": "suggest_buttons",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Клавиатура с кнопками под сообщением",
+                  "value": ""
+                },
+                {
+                  "key": "action_buttons",
+                  "type": "text",
+                  "disabled": true,
+                  "description": "[необязательный] Кнопки действий под сообщением",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка альбома по идентификаторам",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/shareGallery/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "shareGallery"
+              ]
+            },
+            "description": "Метод позволяет отправлять альбом из ранее загруженных изображений в приватные или групповые чаты по их идентификаторам (`file_id`), без повторной загрузки содержимого файлов. Идентификаторы изображений можно получить из обновлений или из ответа метода отправки альбома.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/shareGallery/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID чата, в который нужно отправить альбом\n\n- `login` `string` _(необязательный)_ — Логин пользователя, которому нужно отправить альбом\n\n- `images` `object[]` _(обязательный)_ — Массив изображений для отправки\n\n- `images[].file_id` `string` _(обязательный)_ — Идентификатор ранее загруженного изображения. Значение можно взять из поля `file_id` объекта ##[Image](https://yandex.ru/dev/messenger/doc/data-types.md#image)## в [обновлении](https://yandex.ru/dev/messenger/doc/ru/update-polling.md#priem-galerei) или из ответа метода [отправки альбома](https://yandex.ru/dev/messenger/doc/ru/message-send-gallery.md)\n\n- `images[].width` `integer` _(обязательный)_ — Ширина изображения в пикселях. Значение можно взять из поля `width` объекта ##[Image](https://yandex.ru/dev/messenger/doc/data-types.md#image)## в [обновлении](https://yandex.ru/dev/messenger/doc/ru/update-polling.md#priem-galerei) или из ответа метода [отправки альбома](https://yandex.ru/dev/messenger/doc/ru/message-send-gallery.md)\n\n- `images[].height` `integer` _(обязательный)_ — Высота изображения в пикселях. Значение можно взять из поля `height` объекта ##[Image](https://yandex.ru/dev/messenger/doc/data-types.md#image)## в [обновлении](https://yandex.ru/dev/messenger/doc/ru/update-polling.md#priem-galerei) или из ответа метода [отправки альбома](https://yandex.ru/dev/messenger/doc/ru/message-send-gallery.md)\n\n- `text` `string` _(необязательный)_ — Текст сообщения\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)\n\n- `message_id` `integer` _(необязательный)_ — ID сообщения для редактирования\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `important` `boolean` _(необязательный)_ — Является ли сообщение важным\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"vasya@example.org\",\n  \"images\": [\n    {\n      \"file_id\": \"<file_id_1>\",\n      \"width\": 1920,\n      \"height\": 1080\n    },\n    {\n      \"file_id\": \"<file_id_2>\",\n      \"width\": 1280,\n      \"height\": 720\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка стикера",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/sendSticker/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "sendSticker"
+              ]
+            },
+            "description": "Метод позволяет отправлять стикеры в приватные или групповые чаты. Идентификаторы стикера (`sticker_id` и `sticker_set_id`) можно получить из обновлений: когда пользователь отправляет стикер в чат с ботом, в обновлении придёт объект ##Sticker## с нужными идентификаторами.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/sendSticker/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата\n\n- `login` `string` _(необязательный)_ — Логин пользователя\n\n- `sticker_set_id` `string` _(обязательный)_ — ID набора стикеров\n\n- `sticker_id` `string` _(обязательный)_ — ID стикера в наборе\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `thread_id` `integer` _(необязательный)_ — ID сообщения, под которым будет открыт тред\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `payload_id` `string` _(необязательный)_ — ID запроса\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"vasya@example.org\",\n  \"sticker_set_id\": \"<set_id>\",\n  \"sticker_id\": \"<sticker_id>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Отправка системного сообщения",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/sendSystemMessage/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "sendSystemMessage"
+              ]
+            },
+            "description": "Метод позволяет отправлять системные сообщения в приватные или групповые чаты. Системное сообщение отображается в чате без указания отправителя — оно выглядит как нейтральное информационное уведомление, а не как обычное сообщение от бота.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/sendSystemMessage/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата\n\n- `login` `string` _(необязательный)_ — Логин пользователя\n\n- `text` `string` _(обязательный)_ — Текст системного сообщения\n\n- `thread_id` `integer` _(необязательный)_ — ID сообщения, под которым будет открыт тред\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `payload_id` `string` _(необязательный)_ — ID запроса",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\",\n  \"text\": \"Пользователь добавлен в систему\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удаление сообщения",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/delete/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "delete"
+              ]
+            },
+            "description": "Метод позволяет удалять сообщения из чатов.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/delete/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата\n\n- `login` `string` _(необязательный)_ — Логин пользователя\n\n- `message_id` `integer` _(обязательный)_ — ID сообщения, которое надо удалить\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\",\n  \"message_id\": 1695644763694005\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Закрепление сообщения",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/pin/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "pin"
+              ]
+            },
+            "description": "Метод позволяет закрепить сообщение в чате.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/pin/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — Идентификатор целевого чата\n\n- `login` `string` _(необязательный)_ — Логин целевого пользователя\n\n- `user_id` `string` _(необязательный)_ — Идентификатор целевого пользователя (UUID)\n\n- `message_id` `integer` _(обязательный)_ — ID сообщения, которое нужно закрепить\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\",\n  \"message_id\": 1695644763694005\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Открепление сообщения",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/unpin/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "unpin"
+              ]
+            },
+            "description": "Метод позволяет открепить сообщение в чате.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/unpin/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — Идентификатор целевого чата\n\n- `login` `string` _(необязательный)_ — Логин целевого пользователя\n\n- `user_id` `string` _(необязательный)_ — Идентификатор целевого пользователя (UUID)\n\n- `message_id` `integer` _(обязательный)_ — ID сообщения, которое нужно открепить\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\",\n  \"message_id\": 1695644763694005\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Реакции",
+      "item": [
+        {
+          "name": "Установка или удаление реакции",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/sendReaction/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "sendReaction"
+              ]
+            },
+            "description": "Метод позволяет боту поставить реакцию на сообщение или удалить свою ранее поставленную реакцию.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/sendReaction/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата или канала\n\n- `login` `string` _(необязательный)_ — Логин пользователя для приватного чата\n\n- `message_id` `integer` _(обязательный)_ — ID сообщения, на которое нужно поставить или с которого нужно удалить реакцию\n\n- `thread_id` `integer` _(необязательный)_ — ID треда\n\n- `reaction` `Reaction или null` _(необязательный)_ — Реакция для установки",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\",\n  \"message_id\": 1702323240544005,\n  \"reaction\": {\n    \"type\": \"default_reaction\",\n    \"name\": \"like\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получение реакций на сообщение",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/getReactions/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "getReactions"
+              ]
+            },
+            "description": "Метод возвращает реакции на конкретное сообщение. Для личных и групповых чатов возвращается постраничный список реакций с пользователями. Для каналов возвращаются анонимные счетчики реакций по типам.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/getReactions/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата или канала\n\n- `login` `string` _(необязательный)_ — Логин пользователя для приватного чата\n\n- `message_id` `integer` _(обязательный)_ — ID сообщения\n\n- `thread_id` `integer` _(необязательный)_ — ID треда\n\n- `limit` `integer` _(необязательный)_ — Максимальное количество реакций в ответе\n\n- `offset` `integer` _(необязательный)_ — ID последней полученной реакции для пагинации",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"example\",\n  \"login\": \"example\",\n  \"message_id\": 0,\n  \"thread_id\": 0,\n  \"limit\": 0,\n  \"offset\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Опросы",
+      "item": [
+        {
+          "name": "Создание опроса",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/createPoll/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "createPoll"
+              ]
+            },
+            "description": "Метод позволяет создавать опросы.\n\n`POST https://botapi.messenger.yandex.net/bot/v1/messages/createPoll/`\n\n**Параметры тела запроса (JSON):**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата\n\n- `login` `string` _(необязательный)_ — Логин пользователя\n\n- `title` `string` _(обязательный)_ — Заголовок опроса\n\n- `answers` `array of string` _(обязательный)_ — Варианты ответа для опроса\n\n- `max_choices` `integer` _(необязательный)_ — Максимальное количество возможных ответов\n\n- `is_anonymous` `boolean` _(необязательный)_ — Является ли опрос анонимным\n\n- `payload_id` `string` _(необязательный)_ — ID запроса\n\n- `message_id` `integer` _(необязательный)_ — ID сообщения для редактирования\n\n- `reply_message_id` `integer` _(необязательный)_ — ID сообщения, на которое будет ответ\n\n- `reply_quote` `string` _(необязательный)_ — Фрагмент сообщения, на который будет ответ\n\n- `forwards` `Forward[]` _(необязательный)_ — Сообщения, которые нужно переслать в целевой чат\n\n- `disable_notification` `boolean` _(необязательный)_ — Нужно ли отключить уведомление\n\n- `important` `boolean` _(необязательный)_ — Является ли сообщение важным\n\n- `disable_web_page_preview` `boolean` _(необязательный)_ — Отключить раскрытие ссылок в сообщении\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)\n\n- `suggest_buttons` `SuggestButtons` _(необязательный)_ — Клавиатура с кнопками под сообщением\n\n- `action_buttons` `ActionButtons` _(необязательный)_ — Кнопки действий под сообщением",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chat_id\": \"0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9\",\n  \"title\": \"Вам нравится этот опрос?\",\n  \"answers\": [\n    \"Да!\",\n    \"Не очень\"\n  ],\n  \"is_anonymous\": \"true\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получение результатов опроса",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/polls/getResults/?message_id=1647523230504005",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "polls",
+                "getResults"
+              ],
+              "query": [
+                {
+                  "key": "chat_id",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] ID группового чата"
+                },
+                {
+                  "key": "login",
+                  "value": "maria",
+                  "disabled": true,
+                  "description": "[необязательный] Логин пользователя"
+                },
+                {
+                  "key": "message_id",
+                  "value": "1647523230504005",
+                  "disabled": false,
+                  "description": "[обязательный] ID сообщения с опросом в чате"
+                },
+                {
+                  "key": "invite_hash",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Хеш пригласительной ссылки, если бот еще не состоит в чате"
+                },
+                {
+                  "key": "thread_id",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Идентификатор треда (timestamp сообщения)"
+                }
+              ]
+            },
+            "description": "Метод позволяет получать результаты опроса пользователей в чате: общее количество проголосовавших и число голосов, отданных за каждый вариант ответа.\n\n`GET https://botapi.messenger.yandex.net/bot/v1/polls/getResults/`\n\n**Query-параметры:**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата\n\n- `login` `string` _(необязательный)_ — Логин пользователя\n\n- `message_id` `integer` _(обязательный)_ — ID сообщения с опросом в чате\n\n- `invite_hash` `string` _(необязательный)_ — Хеш пригласительной ссылки, если бот еще не состоит в чате\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)"
+          },
+          "response": []
+        },
+        {
+          "name": "Получение списка проголосовавших участников опроса",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/polls/getVoters/?message_id=1647523230504005&answer_id=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "polls",
+                "getVoters"
+              ],
+              "query": [
+                {
+                  "key": "chat_id",
+                  "value": "0/0/4f24b544-697c-4e18-a9c1-b39432ee9bf9",
+                  "disabled": true,
+                  "description": "[необязательный] ID группового чата"
+                },
+                {
+                  "key": "login",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Логин пользователя"
+                },
+                {
+                  "key": "message_id",
+                  "value": "1647523230504005",
+                  "disabled": false,
+                  "description": "[обязательный] ID сообщения с опросом в чате"
+                },
+                {
+                  "key": "invite_hash",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Хеш пригласительной ссылки, если бот еще не состоит в чате"
+                },
+                {
+                  "key": "limit",
+                  "value": "3",
+                  "disabled": true,
+                  "description": "[необязательный] Максимальное количество проголосовавших, которое будет получено в ответе на запрос"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] ID голоса, начиная с которого будет сформирован список проголосовавших"
+                },
+                {
+                  "key": "answer_id",
+                  "value": "1",
+                  "disabled": false,
+                  "description": "[обязательный] Индекс варианта ответа, по которому запрашиваются проголосовавшие"
+                },
+                {
+                  "key": "thread_id",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Идентификатор треда (timestamp сообщения)"
+                }
+              ]
+            },
+            "description": "Метод позволяет получить количество и список участников опроса, которые проголосовали за определенный вариант ответа.\n\n`GET https://botapi.messenger.yandex.net/bot/v1/polls/getVoters/`\n\n**Query-параметры:**\n\n- `chat_id` `string` _(необязательный)_ — ID группового чата\n\n- `login` `string` _(необязательный)_ — Логин пользователя\n\n- `message_id` `integer` _(обязательный)_ — ID сообщения с опросом в чате\n\n- `invite_hash` `string` _(необязательный)_ — Хеш пригласительной ссылки, если бот еще не состоит в чате\n\n- `limit` `integer` _(необязательный)_ — Максимальное количество проголосовавших, которое будет получено в ответе на запрос\n\n- `cursor` `integer` _(необязательный)_ — ID голоса, начиная с которого будет сформирован список проголосовавших\n\n- `answer_id` `integer` _(обязательный)_ — Индекс варианта ответа, по которому запрашиваются проголосовавшие\n\n- `thread_id` `integer` _(необязательный)_ — Идентификатор треда (timestamp сообщения)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Обновления",
+      "item": [
+        {
+          "name": "Получение обновлений: polling",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/getUpdates/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "messages",
+                "getUpdates"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "1",
+                  "disabled": true,
+                  "description": "[необязательный] Максимальное количество обновлений в ответе"
+                },
+                {
+                  "key": "offset",
+                  "value": "1569302",
+                  "disabled": true,
+                  "description": "[необязательный] ID первого запрашиваемого обновления"
+                }
+              ]
+            },
+            "description": "Метод позволяет получить информацию обо всех сообщениях, которые были доставлены боту с момента последнего обновления.\n\n`GET https://botapi.messenger.yandex.net/bot/v1/messages/getUpdates/`\n\n**Query-параметры:**\n\n- `limit` `integer` _(необязательный)_ — Максимальное количество обновлений в ответе\n\n- `offset` `integer` _(необязательный)_ — ID первого запрашиваемого обновления"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

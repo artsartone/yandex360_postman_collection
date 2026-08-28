@@ -1,0 +1,1068 @@
+{
+  "info": {
+    "_postman_id": "aa22adbf-05d8-480b-81a2-c09dad1d303e",
+    "name": "Яндекс Диск API (REST)",
+    "description": "Коллекция запросов к **REST API Яндекс.Диска**.\nИсточник: полигон и документация https://yandex.ru/dev/disk/poligon/ .\n\n### Хост\n`{{baseUrl}}` = `https://cloud-api.yandex.net/v1/disk`\n\n### Авторизация\nЗаголовок `Authorization: OAuth {{oauthToken}}` — настроено на уровне коллекции. Токен нужно получить для приложения с доступом к Яндекс.Диску (OAuth).\n\n### Переменные\nЗаполните `oauthToken`; при работе с операциями — `operationId`.\n\n### Параметры\nНеобязательные query-параметры по умолчанию отключены (снят флажок), обязательные (`path`, `from`, `url`, `public_key`) включены. Значения `path` задаются в формате `disk:/...` (в Корзине — `trash:/...`).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "OAuth {{oauthToken}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://cloud-api.yandex.net/v1/disk"
+    },
+    {
+      "key": "oauthToken",
+      "value": ""
+    },
+    {
+      "key": "operationId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Метаданные Диска (Disk)",
+      "item": [
+        {
+          "name": "Получить метаданные Диска",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Возвращает общую информацию о Диске пользователя: объём, системные папки и т. п.\n\n`GET https://cloud-api.yandex.net/v1/disk`\n\n**Query-параметры:**\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Файлы и папки (Resources)",
+      "item": [
+        {
+          "name": "Получить метаинформацию о ресурсе",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources?path=disk:/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "disk:/",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": true,
+                  "description": "[необязательный] Количество ресурсов в ответе"
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true,
+                  "description": "[необязательный] Смещение от начала списка"
+                },
+                {
+                  "key": "sort",
+                  "value": "name",
+                  "disabled": true,
+                  "description": "[необязательный] Поле сортировки: name, created, modified, path, size (с `-` — по убыванию)"
+                },
+                {
+                  "key": "preview_size",
+                  "value": "M",
+                  "disabled": true,
+                  "description": "[необязательный] Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)"
+                },
+                {
+                  "key": "preview_crop",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Обрезать превью (true/false)"
+                }
+              ]
+            },
+            "description": "Возвращает метаинформацию о файле или папке. Для папки — со списком вложенных ресурсов.\n\n`GET https://cloud-api.yandex.net/v1/disk/resources`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `limit` _(необязательный)_ — Количество ресурсов в ответе\n\n- `offset` _(необязательный)_ — Смещение от начала списка\n\n- `sort` _(необязательный)_ — Поле сортировки: name, created, modified, path, size (с `-` — по убыванию)\n\n- `preview_size` _(необязательный)_ — Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)\n\n- `preview_crop` _(необязательный)_ — Обрезать превью (true/false)"
+          },
+          "response": []
+        },
+        {
+          "name": "Создать папку",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources?path=disk:/new-folder",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "disk:/new-folder",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Создаёт папку по указанному пути.\n\n`PUT https://cloud-api.yandex.net/v1/disk/resources`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить файл или папку",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources?path=disk:/example.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "disk:/example.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "permanently",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Безвозвратное удаление, минуя Корзину (true/false)"
+                },
+                {
+                  "key": "md5",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] MD5-хеш файла (для безопасного удаления)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "force_async",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Выполнять операцию асинхронно (true/false)"
+                }
+              ]
+            },
+            "description": "Удаляет файл или папку. По умолчанию перемещает в Корзину.\n\n`DELETE https://cloud-api.yandex.net/v1/disk/resources`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `permanently` _(необязательный)_ — Безвозвратное удаление, минуя Корзину (true/false)\n\n- `md5` _(необязательный)_ — MD5-хеш файла (для безопасного удаления)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `force_async` _(необязательный)_ — Выполнять операцию асинхронно (true/false)"
+          },
+          "response": []
+        },
+        {
+          "name": "Добавить метаинформацию для ресурса",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/resources?path=disk:/example.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "disk:/example.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Добавляет к ресурсу произвольные атрибуты в объекте custom_properties.\n\n`PATCH https://cloud-api.yandex.net/v1/disk/resources`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n**Тело запроса:** JSON (см. пример в теле запроса).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"custom_properties\": {\n    \"key\": \"value\",\n    \"foo\": \"bar\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получить плоский список всех файлов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/files",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "files"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": true,
+                  "description": "[необязательный] Количество ресурсов в ответе"
+                },
+                {
+                  "key": "media_type",
+                  "value": "image",
+                  "disabled": true,
+                  "description": "[необязательный] Типы файлов через запятую (audio, image, video, document, ...)"
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true,
+                  "description": "[необязательный] Смещение от начала списка"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "preview_size",
+                  "value": "M",
+                  "disabled": true,
+                  "description": "[необязательный] Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)"
+                },
+                {
+                  "key": "preview_crop",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Обрезать превью (true/false)"
+                },
+                {
+                  "key": "sort",
+                  "value": "name",
+                  "disabled": true,
+                  "description": "[необязательный] Поле сортировки: name, created, modified, path, size (с `-` — по убыванию)"
+                }
+              ]
+            },
+            "description": "Возвращает плоский (без учёта папок) список всех файлов на Диске.\n\n`GET https://cloud-api.yandex.net/v1/disk/resources/files`\n\n**Query-параметры:**\n\n- `limit` _(необязательный)_ — Количество ресурсов в ответе\n\n- `media_type` _(необязательный)_ — Типы файлов через запятую (audio, image, video, document, ...)\n\n- `offset` _(необязательный)_ — Смещение от начала списка\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `preview_size` _(необязательный)_ — Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)\n\n- `preview_crop` _(необязательный)_ — Обрезать превью (true/false)\n\n- `sort` _(необязательный)_ — Поле сортировки: name, created, modified, path, size (с `-` — по убыванию)"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить последние загруженные файлы",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/last-uploaded",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "last-uploaded"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": true,
+                  "description": "[необязательный] Количество ресурсов в ответе"
+                },
+                {
+                  "key": "media_type",
+                  "value": "image",
+                  "disabled": true,
+                  "description": "[необязательный] Типы файлов через запятую (audio, image, video, document, ...)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "preview_size",
+                  "value": "M",
+                  "disabled": true,
+                  "description": "[необязательный] Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)"
+                },
+                {
+                  "key": "preview_crop",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Обрезать превью (true/false)"
+                }
+              ]
+            },
+            "description": "Возвращает список файлов, загруженных последними.\n\n`GET https://cloud-api.yandex.net/v1/disk/resources/last-uploaded`\n\n**Query-параметры:**\n\n- `limit` _(необязательный)_ — Количество ресурсов в ответе\n\n- `media_type` _(необязательный)_ — Типы файлов через запятую (audio, image, video, document, ...)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `preview_size` _(необязательный)_ — Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)\n\n- `preview_crop` _(необязательный)_ — Обрезать превью (true/false)"
+          },
+          "response": []
+        },
+        {
+          "name": "Скопировать файл или папку",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/copy?from=disk:/source.txt&path=disk:/dest.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "copy"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "disk:/source.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к копируемому/перемещаемому ресурсу"
+                },
+                {
+                  "key": "path",
+                  "value": "disk:/dest.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "overwrite",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Перезаписывать ресурс (true/false)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "force_async",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Выполнять операцию асинхронно (true/false)"
+                }
+              ]
+            },
+            "description": "Копирует ресурс из `from` в `path`.\n\n`POST https://cloud-api.yandex.net/v1/disk/resources/copy`\n\n**Query-параметры:**\n\n- `from` _(обязательный)_ — Путь к копируемому/перемещаемому ресурсу\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `overwrite` _(необязательный)_ — Перезаписывать ресурс (true/false)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `force_async` _(необязательный)_ — Выполнять операцию асинхронно (true/false)"
+          },
+          "response": []
+        },
+        {
+          "name": "Переместить файл или папку",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/move?from=disk:/source.txt&path=disk:/dest.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "move"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "disk:/source.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к копируемому/перемещаемому ресурсу"
+                },
+                {
+                  "key": "path",
+                  "value": "disk:/dest.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "overwrite",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Перезаписывать ресурс (true/false)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "force_async",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Выполнять операцию асинхронно (true/false)"
+                }
+              ]
+            },
+            "description": "Перемещает ресурс из `from` в `path`.\n\n`POST https://cloud-api.yandex.net/v1/disk/resources/move`\n\n**Query-параметры:**\n\n- `from` _(обязательный)_ — Путь к копируемому/перемещаемому ресурсу\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `overwrite` _(необязательный)_ — Перезаписывать ресурс (true/false)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `force_async` _(необязательный)_ — Выполнять операцию асинхронно (true/false)"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить ссылку для скачивания файла",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/download?path=disk:/example.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "download"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "disk:/example.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Возвращает URL для скачивания файла.\n\n`GET https://cloud-api.yandex.net/v1/disk/resources/download`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить ссылку для загрузки файла",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/upload?path=disk:/example.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "upload"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "disk:/example.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "overwrite",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Перезаписывать ресурс (true/false)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Возвращает URL для загрузки файла в Диск (метод PUT по полученной ссылке).\n\n`GET https://cloud-api.yandex.net/v1/disk/resources/upload`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `overwrite` _(необязательный)_ — Перезаписывать ресурс (true/false)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        },
+        {
+          "name": "Загрузить файл в Диск по URL",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/upload?url=https://example.com/file.jpg&path=disk:/file.jpg",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "upload"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "https://example.com/file.jpg",
+                  "disabled": false,
+                  "description": "[обязательный] URL внешнего файла для загрузки"
+                },
+                {
+                  "key": "path",
+                  "value": "disk:/file.jpg",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "disable_redirects",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Запретить редиректы при загрузке по URL (true/false)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Загружает файл на Диск из интернета по указанному URL.\n\n`POST https://cloud-api.yandex.net/v1/disk/resources/upload`\n\n**Query-параметры:**\n\n- `url` _(обязательный)_ — URL внешнего файла для загрузки\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `disable_redirects` _(необязательный)_ — Запретить редиректы при загрузке по URL (true/false)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        },
+        {
+          "name": "Опубликовать ресурс",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/publish?path=disk:/example.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "publish"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "disk:/example.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                }
+              ]
+            },
+            "description": "Делает ресурс публичным и возвращает публичную ссылку.\n\n`PUT https://cloud-api.yandex.net/v1/disk/resources/publish`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+          },
+          "response": []
+        },
+        {
+          "name": "Отменить публикацию ресурса",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/unpublish?path=disk:/example.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "unpublish"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "disk:/example.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                }
+              ]
+            },
+            "description": "Отменяет публикацию ресурса.\n\n`PUT https://cloud-api.yandex.net/v1/disk/resources/unpublish`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить список опубликованных ресурсов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resources/public",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resources",
+                "public"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "dir",
+                  "disabled": true,
+                  "description": "[необязательный] Тип ресурсов: file или dir"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": true,
+                  "description": "[необязательный] Количество ресурсов в ответе"
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true,
+                  "description": "[необязательный] Смещение от начала списка"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "preview_size",
+                  "value": "M",
+                  "disabled": true,
+                  "description": "[необязательный] Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)"
+                },
+                {
+                  "key": "preview_crop",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Обрезать превью (true/false)"
+                }
+              ]
+            },
+            "description": "Возвращает список опубликованных пользователем файлов и папок.\n\n`GET https://cloud-api.yandex.net/v1/disk/resources/public`\n\n**Query-параметры:**\n\n- `type` _(необязательный)_ — Тип ресурсов: file или dir\n\n- `limit` _(необязательный)_ — Количество ресурсов в ответе\n\n- `offset` _(необязательный)_ — Смещение от начала списка\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `preview_size` _(необязательный)_ — Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)\n\n- `preview_crop` _(необязательный)_ — Обрезать превью (true/false)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Публичные ресурсы (Public)",
+      "item": [
+        {
+          "name": "Получить метаинформацию о публичном ресурсе",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/resources?public_key=https://disk.yandex.ru/d/xxxxxxxxxxxx",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "resources"
+              ],
+              "query": [
+                {
+                  "key": "public_key",
+                  "value": "https://disk.yandex.ru/d/xxxxxxxxxxxx",
+                  "disabled": false,
+                  "description": "[обязательный] Ключ или публичная ссылка на опубликованный ресурс"
+                },
+                {
+                  "key": "path",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "sort",
+                  "value": "name",
+                  "disabled": true,
+                  "description": "[необязательный] Поле сортировки: name, created, modified, path, size (с `-` — по убыванию)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": true,
+                  "description": "[необязательный] Количество ресурсов в ответе"
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true,
+                  "description": "[необязательный] Смещение от начала списка"
+                },
+                {
+                  "key": "preview_size",
+                  "value": "M",
+                  "disabled": true,
+                  "description": "[необязательный] Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)"
+                },
+                {
+                  "key": "preview_crop",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Обрезать превью (true/false)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Возвращает метаинформацию о публичном ресурсе по ключу или публичной ссылке.\n\n`GET https://cloud-api.yandex.net/v1/disk/public/resources`\n\n**Query-параметры:**\n\n- `public_key` _(обязательный)_ — Ключ или публичная ссылка на опубликованный ресурс\n\n- `path` _(необязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `sort` _(необязательный)_ — Поле сортировки: name, created, modified, path, size (с `-` — по убыванию)\n\n- `limit` _(необязательный)_ — Количество ресурсов в ответе\n\n- `offset` _(необязательный)_ — Смещение от начала списка\n\n- `preview_size` _(необязательный)_ — Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)\n\n- `preview_crop` _(необязательный)_ — Обрезать превью (true/false)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить ссылку для скачивания публичного ресурса",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/resources/download?public_key=https://disk.yandex.ru/d/xxxxxxxxxxxx",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "resources",
+                "download"
+              ],
+              "query": [
+                {
+                  "key": "public_key",
+                  "value": "https://disk.yandex.ru/d/xxxxxxxxxxxx",
+                  "disabled": false,
+                  "description": "[обязательный] Ключ или публичная ссылка на опубликованный ресурс"
+                },
+                {
+                  "key": "path",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Возвращает URL для скачивания публичного ресурса.\n\n`GET https://cloud-api.yandex.net/v1/disk/public/resources/download`\n\n**Query-параметры:**\n\n- `public_key` _(обязательный)_ — Ключ или публичная ссылка на опубликованный ресурс\n\n- `path` _(необязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        },
+        {
+          "name": "Сохранить публичный ресурс в «Загрузки»",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/resources/save-to-disk?public_key=https://disk.yandex.ru/d/xxxxxxxxxxxx",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "resources",
+                "save-to-disk"
+              ],
+              "query": [
+                {
+                  "key": "public_key",
+                  "value": "https://disk.yandex.ru/d/xxxxxxxxxxxx",
+                  "disabled": false,
+                  "description": "[обязательный] Ключ или публичная ссылка на опубликованный ресурс"
+                },
+                {
+                  "key": "name",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Имя, под которым сохраняется/восстанавливается ресурс"
+                },
+                {
+                  "key": "path",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "save_path",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Путь в «Загрузках», куда сохранить публичный ресурс"
+                },
+                {
+                  "key": "force_async",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Выполнять операцию асинхронно (true/false)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Сохраняет публичный ресурс в папку «Загрузки» на Диске пользователя.\n\n`POST https://cloud-api.yandex.net/v1/disk/public/resources/save-to-disk`\n\n**Query-параметры:**\n\n- `public_key` _(обязательный)_ — Ключ или публичная ссылка на опубликованный ресурс\n\n- `name` _(необязательный)_ — Имя, под которым сохраняется/восстанавливается ресурс\n\n- `path` _(необязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `save_path` _(необязательный)_ — Путь в «Загрузках», куда сохранить публичный ресурс\n\n- `force_async` _(необязательный)_ — Выполнять операцию асинхронно (true/false)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Корзина (Trash)",
+      "item": [
+        {
+          "name": "Получить содержимое Корзины",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/trash/resources",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trash",
+                "resources"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "trash:/",
+                  "disabled": true,
+                  "description": "[необязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": true,
+                  "description": "[необязательный] Количество ресурсов в ответе"
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true,
+                  "description": "[необязательный] Смещение от начала списка"
+                },
+                {
+                  "key": "sort",
+                  "value": "name",
+                  "disabled": true,
+                  "description": "[необязательный] Поле сортировки: name, created, modified, path, size (с `-` — по убыванию)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "preview_size",
+                  "value": "M",
+                  "disabled": true,
+                  "description": "[необязательный] Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)"
+                },
+                {
+                  "key": "preview_crop",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Обрезать превью (true/false)"
+                }
+              ]
+            },
+            "description": "Возвращает содержимое Корзины или метаинформацию о ресурсе в Корзине.\n\n`GET https://cloud-api.yandex.net/v1/disk/trash/resources`\n\n**Query-параметры:**\n\n- `path` _(необязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `limit` _(необязательный)_ — Количество ресурсов в ответе\n\n- `offset` _(необязательный)_ — Смещение от начала списка\n\n- `sort` _(необязательный)_ — Поле сортировки: name, created, modified, path, size (с `-` — по убыванию)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `preview_size` _(необязательный)_ — Размер уменьшенного изображения (S, M, L, XL, XXL, XXXL или WxH)\n\n- `preview_crop` _(необязательный)_ — Обрезать превью (true/false)"
+          },
+          "response": []
+        },
+        {
+          "name": "Очистить Корзину или удалить ресурс",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/trash/resources",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trash",
+                "resources"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "trash:/example.txt",
+                  "disabled": true,
+                  "description": "[необязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                },
+                {
+                  "key": "force_async",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Выполнять операцию асинхронно (true/false)"
+                }
+              ]
+            },
+            "description": "Безвозвратно удаляет ресурс из Корзины. Без `path` — очищает всю Корзину.\n\n`DELETE https://cloud-api.yandex.net/v1/disk/trash/resources`\n\n**Query-параметры:**\n\n- `path` _(необязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую\n\n- `force_async` _(необязательный)_ — Выполнять операцию асинхронно (true/false)"
+          },
+          "response": []
+        },
+        {
+          "name": "Восстановить ресурс из Корзины",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/trash/resources/restore?path=trash:/example.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trash",
+                "resources",
+                "restore"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "trash:/example.txt",
+                  "disabled": false,
+                  "description": "[обязательный] Путь к ресурсу на Диске (например, disk:/foo/bar.txt)"
+                },
+                {
+                  "key": "name",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Имя, под которым сохраняется/восстанавливается ресурс"
+                },
+                {
+                  "key": "overwrite",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Перезаписывать ресурс (true/false)"
+                },
+                {
+                  "key": "force_async",
+                  "value": "false",
+                  "disabled": true,
+                  "description": "[необязательный] Выполнять операцию асинхронно (true/false)"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых полей через запятую"
+                }
+              ]
+            },
+            "description": "Восстанавливает ресурс из Корзины.\n\n`PUT https://cloud-api.yandex.net/v1/disk/trash/resources/restore`\n\n**Query-параметры:**\n\n- `path` _(обязательный)_ — Путь к ресурсу на Диске (например, disk:/foo/bar.txt)\n\n- `name` _(необязательный)_ — Имя, под которым сохраняется/восстанавливается ресурс\n\n- `overwrite` _(необязательный)_ — Перезаписывать ресурс (true/false)\n\n- `force_async` _(необязательный)_ — Выполнять операцию асинхронно (true/false)\n\n- `fields` _(необязательный)_ — Список возвращаемых полей через запятую"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Операции (Operations)",
+      "item": [
+        {
+          "name": "Получить статус операции",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/operations/{{operationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "operations",
+                "{{operationId}}"
+              ]
+            },
+            "description": "Возвращает статус асинхронной операции (in-progress, success, failed).\n\n`GET https://cloud-api.yandex.net/v1/disk/operations/{operation_id}`\n\n**Path-параметры:**\n\n- `operationId` _(обязательный)_ — Идентификатор асинхронной операции"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

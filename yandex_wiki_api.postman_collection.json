@@ -1,0 +1,2360 @@
+{
+  "info": {
+    "_postman_id": "50db74fb-62a2-4cd0-9a9f-67dd691cb903",
+    "name": "Яндекс Вики API",
+    "description": "Полная коллекция запросов к **API Яндекс Вики**, собранная из официальной документации https://yandex.ru/support/wiki/ru/api-ref/ .\n\n### Хост\n`{{baseUrl}}` = `https://api.wiki.yandex.net/v1`\n\n### Авторизация и организация\n- Заголовок `Authorization: OAuth {{oauthToken}}` — настроено на уровне коллекции.\n- Заголовок организации (**обязателен**) добавлен в каждый запрос: `X-Org-Id: {{orgId}}` (для организаций Яндекс 360). Для Yandex Identity Hub — отключите `X-Org-Id` и включите `X-Cloud-Org-Id` (значение `{{cloudOrgId}}`; токен можно передавать как `Bearer <IAM-токен>`).\n- Получите OAuth-токен и идентификатор организации: https://yandex.ru/support/wiki/ru/api-ref/access .\n\n### Переменные\nЗаполните `oauthToken`, `orgId`, а также идентификаторы (`pageId`, `gridId`, `commentId` и т. д.).\n\n### Параметры\nНеобязательные query-параметры по умолчанию отключены (снят флажок). Тело запроса приведено JSON-шаблоном из документации; обязательность полей указана в описании запроса.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "OAuth {{oauthToken}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.wiki.yandex.net/v1"
+    },
+    {
+      "key": "oauthToken",
+      "value": ""
+    },
+    {
+      "key": "orgId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Страницы (Pages)",
+      "item": [
+        {
+          "name": "Получить параметры страницы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages?slug=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "",
+                  "disabled": false,
+                  "description": "[обязательный] string."
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "raise_on_redirect",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. _Default:_ `false`"
+                },
+                {
+                  "key": "revision_id",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer."
+                }
+              ]
+            },
+            "description": "Возвращает детали страницы\n- `slug` — ненормализованный slug страницы, например users/something/abc\n- `fields` — желаемые дополнительные блоки, через запятую; см. описание формата ответа\n- `raise_on_redirect` — если на странице установлен редирект, будет выведена ошибка\n\n`GET https://api.wiki.yandex.net/v1/pages`\n\n**Query-параметры:**\n\n- `slug` `string` _(обязательный)_\n\n- `fields` `string` _(необязательный)_\n\n- `raise_on_redirect` `boolean` _(необязательный)_ — _Default:_ `false`\n\n- `revision_id` `integer` _(необязательный)_"
+          },
+          "response": []
+        },
+        {
+          "name": "Создать страницу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages"
+              ],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "is_silent",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Не отправлять уведомление о создании страницы подписчикам _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/pages`\n\n**Query-параметры:**\n\n- `fields` `string` _(необязательный)_\n\n- `is_silent` `boolean` _(необязательный)_ — Не отправлять уведомление о создании страницы подписчикам _Default:_ `false`\n\n**Параметры тела запроса:**\n\n- `slug` _(обязательный)_\n\n- `title` `string` _(обязательный)_ — _Min length:_ `1` _Max length:_ `255`\n\n- `access_policy` _(необязательный)_\n\n- `content` `string` _(необязательный)_\n\n- `access_type` _(обязательный)_\n\n- `all_staff_role` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"example\",\n  \"slug\": \"example\",\n  \"content\": \"example\",\n  \"access_policy\": {\n    \"access_type\": \"inherited\",\n    \"all_staff_role\": \"reader\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получить параметры страницы по ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}"
+              ],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "raise_on_redirect",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. _Default:_ `false`"
+                },
+                {
+                  "key": "revision_id",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer."
+                }
+              ]
+            },
+            "description": "Возвращает детали страницы:\n- `fields` — желаемые дополнительные блоки, см. описание формата ответа\n- `follow_redirects` — если на странице установлен редирект, будет выполнено перенаправление на details целевой страницы\n\n`GET https://api.wiki.yandex.net/v1/pages/{idx}`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `fields` `string` _(необязательный)_\n\n- `raise_on_redirect` `boolean` _(необязательный)_ — _Default:_ `false`\n\n- `revision_id` `integer` _(необязательный)_"
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить параметры страницы",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}"
+              ],
+              "query": [
+                {
+                  "key": "allow_merge",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Если True, то одновременные правки мёрджатся алгоритмом 3-way-merge, иначе — конфликт _Default:_ `false`"
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Желаемые дополнительные блоки, которые должны вернуться в ответе. См. описание формата ответа."
+                },
+                {
+                  "key": "is_silent",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Не отправлять уведомление об обновлении страницы подписчикам _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/pages/{idx}`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `allow_merge` `boolean` _(необязательный)_ — Если True, то одновременные правки мёрджатся алгоритмом 3-way-merge, иначе — конфликт _Default:_ `false`\n\n- `fields` `string` _(необязательный)_ — Желаемые дополнительные блоки, которые должны вернуться в ответе. См. описание формата ответа.\n\n- `is_silent` `boolean` _(необязательный)_ — Не отправлять уведомление об обновлении страницы подписчикам _Default:_ `false`\n\n**Параметры тела запроса:**\n\n- `access_policy` _(необязательный)_\n\n- `content` `string` _(необязательный)_\n\n- `owner` _(необязательный)_\n\n- `redirect` `RedirectUpdateSchema` _(необязательный)_\n\n- `title` `string` _(необязательный)_ — _Min length:_ `1` _Max length:_ `255`\n\n- `id` `integer` _(необязательный)_ — ID страницы. Обязателен `id` либо `slug`, при передаче обоих `id` имеет приоритет и `slug` игнорируется\n\n- `slug` `string` _(необязательный)_ — Адрес страницы (slug). Обязателен `id` либо `slug`\n\n- `page` _(необязательный)_\n\n- `access_type` _(обязательный)_\n\n- `all_staff_role` _(необязательный)_\n\n- `cloud_uid` `string` _(необязательный)_ — Идентификатор пользователя в облаке\n\n- `uid` `string` _(необязательный)_ — Идентификатор пользователя\n\n- `id` `string` _(обязательный)_ — Идентификатор группы в указанном источнике\n\n- `src` _(обязательный)_\n\n- `group` _(необязательный)_\n\n- `user` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"example\",\n  \"content\": \"example\",\n  \"redirect\": {\n    \"page\": {\n      \"id\": 0,\n      \"slug\": \"example\"\n    }\n  },\n  \"access_policy\": {\n    \"access_type\": \"inherited\",\n    \"all_staff_role\": \"reader\"\n  },\n  \"owner\": {\n    \"user\": {\n      \"uid\": \"example\",\n      \"cloud_uid\": \"example\"\n    },\n    \"group\": {\n      \"src\": null,\n      \"id\": \"example\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить страницу",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}"
+              ],
+              "query": [
+                {
+                  "key": "allow_recursive",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. _Default:_ `false`"
+                },
+                {
+                  "key": "recursive",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "Удаление страницы.\n\nОтвет содержит параметр `recovery_token`, который можно использовать для восстановления страницы с помощью метода [Восстановить страницу по токену](https://yandex.ru/support/wiki/recovery_tokens/recovery_tokens__recover_page_by_token.md).\n\n`DELETE https://api.wiki.yandex.net/v1/pages/{idx}`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `allow_recursive` `boolean` _(необязательный)_ — _Default:_ `false`\n\n- `recursive` `boolean` _(необязательный)_ — _Default:_ `false`"
+          },
+          "response": []
+        },
+        {
+          "name": "Скопировать страницу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/clone",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "clone"
+              ]
+            },
+            "description": "Копирование страницы на новый адрес.\n\nОтложенная операция. Если все проверки пройдены, вернет информацию о том, как проверять статус.\n\nКоды ошибок валидации (error_code)\n- `IS_CLOUD_PAGE`: нельзя клонировать облачные страницы\n- `SLUG_OCCUPIED`: после клонирования страница пересекается с уже существующей\n- `SLUG_RESERVED`: нельзя клонировать в зарезервированные страницы\n- `FORBIDDEN`: Нет доступа к исходной странице или к кластеру, в который клонируется страница\n- `QUOTA_EXCEEDED`: Достигнут лимит на создание страниц в текущей организации\n- `CLUSTER_BLOCKED`: Кластер временно заблокирован для переноса.\n\n`POST https://api.wiki.yandex.net/v1/pages/{idx}/clone`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `target` `string` _(обязательный)_ — slug страницы после копирования\n\n- `subscribe_me` `boolean` _(необязательный)_ — Подписатьcя на изменения _Default:_ `false`\n\n- `title` `string` _(необязательный)_ — Если передан, название страницы после копирования _Min length:_ `1` _Max length:_ `255`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"example\",\n  \"title\": \"example\",\n  \"subscribe_me\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получить динамические таблицы, связанные со страницей",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/grids",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "grids"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "order_by",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Если указано, отсортировать выдачу по полю в направлении `direction` _Enum:_ `title`, `created_at`"
+                },
+                {
+                  "key": "order_direction",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный]"
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer. Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+                }
+              ]
+            },
+            "description": "Возвращает список динамических таблиц, привязанных к странице\n\n`GET https://api.wiki.yandex.net/v1/pages/{idx}/grids`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `cursor` `string` _(необязательный)_\n\n- `order_by` `string` _(необязательный)_ — Если указано, отсортировать выдачу по полю в направлении `direction` _Enum:_ `title`, `created_at`\n\n- `order_direction` _(необязательный)_\n\n- `page_size` `integer` _(необязательный)_ — Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+          },
+          "response": []
+        },
+        {
+          "name": "Добавить контент",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/append-content",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "append-content"
+              ],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "is_silent",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Не отправлять уведомление об обновлении страницы подписчикам _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/pages/{idx}/append-content`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `fields` `string` _(необязательный)_\n\n- `is_silent` `boolean` _(необязательный)_ — Не отправлять уведомление об обновлении страницы подписчикам _Default:_ `false`\n\n**Параметры тела запроса:**\n\n- `content` `string` _(обязательный)_ — _Min length:_ `1`\n\n- `anchor` `PageAppendContentAnchorSchema` _(необязательный)_\n\n- `body` `PageAppendContentBodySchema` _(необязательный)_\n\n- `section` `PageAppendContentSectionSchema` _(необязательный)_\n\n- `location` `Location` _(обязательный)_ — An enumeration. _Enum:_ `top`, `bottom`\n\n- `id` `integer` _(обязательный)_\n\n- `location` `Location` _(обязательный)_ — An enumeration. _Enum:_ `top`, `bottom`\n\n- `name` `string` _(обязательный)_\n\n- `fallback` `boolean` _(необязательный)_ — _Default:_ `false`\n\n- `regex` `boolean` _(необязательный)_ — _Default:_ `false`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"example\",\n  \"body\": {\n    \"location\": \"top\"\n  },\n  \"section\": {\n    \"id\": 0,\n    \"location\": null\n  },\n  \"anchor\": {\n    \"name\": \"example\",\n    \"fallback\": false,\n    \"regex\": false\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получить список подстраниц",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/descendants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "descendants"
+              ],
+              "query": [
+                {
+                  "key": "actuality",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. An enumeration. _Enum:_ `actual`, `obsolete`"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "include_self",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Включить в ответ текущую страницу _Default:_ `false`"
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer. Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+                },
+                {
+                  "key": "show_all",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "Возвращает все подстраницы (всех уровней, не только первого) данной страницы, доступных текущему пользователю.\nОтвет может содержать меньше результатов чем page_size, в зависимости от того, к какому количеству страниц есть доступ.\n\n`GET https://api.wiki.yandex.net/v1/pages/{idx}/descendants`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `actuality` `string` _(необязательный)_ — An enumeration. _Enum:_ `actual`, `obsolete`\n\n- `cursor` `string` _(необязательный)_\n\n- `include_self` `boolean` _(необязательный)_ — Включить в ответ текущую страницу _Default:_ `false`\n\n- `page_size` `integer` _(необязательный)_ — Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`\n\n- `show_all` `boolean` _(необязательный)_ — _Default:_ `false`"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить список подстраниц по слагу",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/descendants?slug=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "descendants"
+              ],
+              "query": [
+                {
+                  "key": "slug",
+                  "value": "",
+                  "disabled": false,
+                  "description": "[обязательный] string."
+                },
+                {
+                  "key": "actuality",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. An enumeration. _Enum:_ `actual`, `obsolete`"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "include_self",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. _Default:_ `false`"
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer. Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+                },
+                {
+                  "key": "show_all",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "Возвращает список подстраниц по слагу страницы.\n\n`GET https://api.wiki.yandex.net/v1/pages/descendants`\n\n**Query-параметры:**\n\n- `slug` `string` _(обязательный)_\n\n- `actuality` `string` _(необязательный)_ — An enumeration. _Enum:_ `actual`, `obsolete`\n\n- `cursor` `string` _(необязательный)_\n\n- `include_self` `boolean` _(необязательный)_ — _Default:_ `false`\n\n- `page_size` `integer` _(необязательный)_ — Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`\n\n- `show_all` `boolean` _(необязательный)_ — _Default:_ `false`"
+          },
+          "response": []
+        },
+        {
+          "name": "Восстановить страницу по токену",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/recovery_tokens/{{pageId}}/recover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recovery_tokens",
+                "{{pageId}}",
+                "recover"
+              ]
+            },
+            "description": "Позволяет восстановить страницу, удаленную с помощью метода [Удалить страницу](https://yandex.ru/support/wiki/pages/pages__delete_page.md).\n\n`POST https://api.wiki.yandex.net/v1/recovery_tokens/{idx}/recover`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_ — Значение параметра `recovery_token`, полученного в ответ на запрос удаления страницы."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Файлы страниц (Attachments)",
+      "item": [
+        {
+          "name": "Скачать файл по слагу страницы и имени файла",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/attachments/download_by_url?url=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "attachments",
+                "download_by_url"
+              ],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "",
+                  "disabled": false,
+                  "description": "[обязательный] string. _Min length:_ `1` _Pattern:_ `^(?P<tag>((\\.templates\\.\\d+)&#124;(\\w&#124;\\-)[\\w\\-\\.:\\+]*)(/(\\w&#124;\\-)[\\w\\-\\.:\\+]*)*/?)/.files/(?P<filename>.+)$`"
+                },
+                {
+                  "key": "download",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Загрузить файл вместо отображения в браузере вне зависимости от MIME-типа _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "Скачать файл по слагу страницы, на которую он загружен, и имени файла.\n\nЕсли страница перемещена (вместе с файлами), выполняется попытка найти новый адрес по редиректам.\n\n`GET https://api.wiki.yandex.net/v1/pages/attachments/download_by_url`\n\n**Query-параметры:**\n\n- `url` `string` _(обязательный)_ — _Min length:_ `1` _Pattern:_ `^(?P<tag>((\\.templates\\.\\d+)&#124;(\\w&#124;\\-)[\\w\\-\\.:\\+]*)(/(\\w&#124;\\-)[\\w\\-\\.:\\+]*)*/?)/.files/(?P<filename>.+)$`\n\n- `download` `boolean` _(необязательный)_ — Загрузить файл вместо отображения в браузере вне зависимости от MIME-типа _Default:_ `false`"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить прикрепленные файлы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/attachments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "attachments"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "order_by",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Если указано, отсортировать выдачу по полю в направлении `direction` _Enum:_ `name`, `size`, `created_at`"
+                },
+                {
+                  "key": "order_direction",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный]"
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer. Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+                }
+              ]
+            },
+            "description": "`GET https://api.wiki.yandex.net/v1/pages/{idx}/attachments`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `cursor` `string` _(необязательный)_\n\n- `order_by` `string` _(необязательный)_ — Если указано, отсортировать выдачу по полю в направлении `direction` _Enum:_ `name`, `size`, `created_at`\n\n- `order_direction` _(необязательный)_\n\n- `page_size` `integer` _(необязательный)_ — Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+          },
+          "response": []
+        },
+        {
+          "name": "Добавить прикрепленный файл",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/attachments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "attachments"
+              ]
+            },
+            "description": "Добавить на страницу файл из указанной сессии загрузки. [Как создать сессию загрузки файла](https://yandex.ru/support/wiki/upload_sessions/upload_sessions__create_upload_session.md)\n\n`POST https://api.wiki.yandex.net/v1/pages/{idx}/attachments`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `upload_sessions` `string<uuid4>]` _(обязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"upload_sessions\": [\n    \"example\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Скачать файл по ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/attachments/{{fileId}}/download",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "attachments",
+                "{{fileId}}",
+                "download"
+              ]
+            },
+            "description": "Скачать файл по постоянному идентификатору\n\n`GET https://api.wiki.yandex.net/v1/pages/{idx}/attachments/{file_id}/download`\n\n**Path-параметры:**\n\n- `file_id` `integer` _(обязательный)_\n\n- `idx` `integer` _(обязательный)_"
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить прикрепленный файл",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/attachments/{{fileId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "attachments",
+                "{{fileId}}"
+              ]
+            },
+            "description": "`DELETE https://api.wiki.yandex.net/v1/pages/{idx}/attachments/{file_id}`\n\n**Path-параметры:**\n\n- `file_id` `integer` _(обязательный)_\n\n- `idx` `integer` _(обязательный)_"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Доступы к страницам (Page access)",
+      "item": [
+        {
+          "name": "Добавить доступ пользователю/группе к странице",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/access",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "access"
+              ]
+            },
+            "description": "Добавляет персональный доступ к странице для указанного пользователя или группы.\n\nПозволяет предоставить доступ с одной из ролей:\n- `reader` — чтение\n- `editor` — редактирование\n- `extra_editor` — расширенное редактирование (управление доступами)\n- `author` — автор (полный доступ)\n\n`POST https://api.wiki.yandex.net/v1/pages/{idx}/access`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_ — ID страницы\n\n**Параметры тела запроса:**\n\n- `role` _(обязательный)_\n\n- `group` _(необязательный)_\n\n- `inheritance` _(необязательный)_\n\n- `user` _(необязательный)_\n\n- `cloud_uid` `string` _(необязательный)_ — Идентификатор пользователя в облаке\n\n- `uid` `string` _(необязательный)_ — Идентификатор пользователя\n\n- `id` `string` _(обязательный)_ — Идентификатор группы в указанном источнике\n\n- `src` _(обязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {\n    \"uid\": \"example\",\n    \"cloud_uid\": \"example\"\n  },\n  \"group\": {\n    \"src\": \"dir\",\n    \"id\": \"example\"\n  },\n  \"role\": \"reader\",\n  \"inheritance\": \"inherited\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить все персональные доступы страницы",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/access",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "access"
+              ],
+              "query": [
+                {
+                  "key": "prevent_selflock",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Если `true` — вызывается ошибка, в случае если при удалении доступа соавтор теряет доступ на чтение или на изменение доступов _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "Удаляет все персональные доступы страницы.\n\nИспользуйте параметр `prevent_selflock=true`, чтобы предотвратить случайную блокировку доступа для текущего пользователя.\n\n`DELETE https://api.wiki.yandex.net/v1/pages/{idx}/access`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_ — ID страницы\n\n**Query-параметры:**\n\n- `prevent_selflock` `boolean` _(необязательный)_ — Если `true` — вызывается ошибка, в случае если при удалении доступа соавтор теряет доступ на чтение или на изменение доступов _Default:_ `false`"
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить доступ пользователя/группы к странице",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/access/{{accessId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "access",
+                "{{accessId}}"
+              ],
+              "query": [
+                {
+                  "key": "prevent_selflock",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Если `true` — вызывается ошибка, в случае если при обновлении доступа соавтор теряет доступ на чтение или на изменение доступов _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "Обновляет существующий персональный доступ к странице.\n\nПозволяет изменить роль пользователя или группы, а также настроить наследование доступа для подстраниц.\n\n`POST https://api.wiki.yandex.net/v1/pages/{idx}/access/{access_id}`\n\n**Path-параметры:**\n\n- `access_id` `string` _(обязательный)_ — ID доступа\n\n- `idx` `integer` _(обязательный)_ — ID страницы\n\n**Query-параметры:**\n\n- `prevent_selflock` `boolean` _(необязательный)_ — Если `true` — вызывается ошибка, в случае если при обновлении доступа соавтор теряет доступ на чтение или на изменение доступов _Default:_ `false`\n\n**Параметры тела запроса:**\n\n- `inheritance` _(необязательный)_\n\n- `role` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"reader\",\n  \"inheritance\": \"inherited\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить доступ пользователя/группы к странице",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/access/{{accessId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "access",
+                "{{accessId}}"
+              ],
+              "query": [
+                {
+                  "key": "prevent_selflock",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] boolean. Если `true` — вызывается ошибка, в случае если при удалении доступа соавтор теряет доступ на чтение или на изменение доступов _Default:_ `false`"
+                }
+              ]
+            },
+            "description": "Удаляет конкретный персональный доступ к странице по его идентификатору.\n\nИспользуйте параметр `prevent_selflock=true`, чтобы предотвратить случайную блокировку доступа для текущего пользователя.\n\n`DELETE https://api.wiki.yandex.net/v1/pages/{idx}/access/{access_id}`\n\n**Path-параметры:**\n\n- `access_id` `string` _(обязательный)_ — ID доступа\n\n- `idx` `integer` _(обязательный)_ — ID страницы\n\n**Query-параметры:**\n\n- `prevent_selflock` `boolean` _(необязательный)_ — Если `true` — вызывается ошибка, в случае если при удалении доступа соавтор теряет доступ на чтение или на изменение доступов _Default:_ `false`"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ресурсы страниц (Resources)",
+      "item": [
+        {
+          "name": "Получить информацию о ресурсах страницы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/resources",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "resources"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "order_by",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Если указано, отсортировать выдачу по полю в направлении `direction` _Enum:_ `name_title`, `created_at`"
+                },
+                {
+                  "key": "order_direction",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный]"
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer. Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Поиск по заголовку _Max length:_ `255`"
+                },
+                {
+                  "key": "types",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Необходимые типы ресурсов, через запятую. Возможные значения: attachment, grid"
+                }
+              ]
+            },
+            "description": "`GET https://api.wiki.yandex.net/v1/pages/{idx}/resources`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `cursor` `string` _(необязательный)_\n\n- `order_by` `string` _(необязательный)_ — Если указано, отсортировать выдачу по полю в направлении `direction` _Enum:_ `name_title`, `created_at`\n\n- `order_direction` _(необязательный)_\n\n- `page_size` `integer` _(необязательный)_ — Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`\n\n- `q` `string` _(необязательный)_ — Поиск по заголовку _Max length:_ `255`\n\n- `types` `string` _(необязательный)_ — Необходимые типы ресурсов, через запятую. Возможные значения: attachment, grid"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Комментарии (Comments)",
+      "item": [
+        {
+          "name": "Получить комментарии",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "order_by",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Если указано, отсортировать выдачу по полю в направлении `direction` _Const:_ `created_at`"
+                },
+                {
+                  "key": "order_direction",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный]"
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer. Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+                },
+                {
+                  "key": "status_filter",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный]"
+                }
+              ]
+            },
+            "description": "`GET https://api.wiki.yandex.net/v1/pages/{idx}/comments`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `cursor` `string` _(необязательный)_\n\n- `order_by` `string` _(необязательный)_ — Если указано, отсортировать выдачу по полю в направлении `direction` _Const:_ `created_at`\n\n- `order_direction` _(необязательный)_\n\n- `page_size` `integer` _(необязательный)_ — Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`\n\n- `status_filter` _(необязательный)_"
+          },
+          "response": []
+        },
+        {
+          "name": "Добавить комментарий",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "comments"
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/pages/{idx}/comments`\n\n**Path-параметры:**\n\n- `idx` `integer` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `body` `string` _(обязательный)_\n\n- `inline_text` `string` _(необязательный)_\n\n- `parent_id` `integer` _(необязательный)_\n\n- `thread_id` `integer` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"example\",\n  \"inline_text\": \"example\",\n  \"parent_id\": 0,\n  \"thread_id\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получить ветку комментариев",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/comments/{{commentId}}/thread",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "comments",
+                "{{commentId}}",
+                "thread"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string."
+                },
+                {
+                  "key": "page_size",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer. Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+                }
+              ]
+            },
+            "description": "`GET https://api.wiki.yandex.net/v1/pages/{idx}/comments/{comment_id}/thread`\n\n**Path-параметры:**\n\n- `comment_id` `integer` _(обязательный)_\n\n- `idx` `integer` _(обязательный)_\n\n**Query-параметры:**\n\n- `cursor` `string` _(необязательный)_\n\n- `page_size` `integer` _(необязательный)_ — Число результатов на странице выдачи. _Default:_ `50` _Min value:_ `1` _Max value:_ `100`"
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить комментарий",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pages/{{pageId}}/comments/{{commentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pages",
+                "{{pageId}}",
+                "comments",
+                "{{commentId}}"
+              ]
+            },
+            "description": "`DELETE https://api.wiki.yandex.net/v1/pages/{idx}/comments/{comment_id}`\n\n**Path-параметры:**\n\n- `comment_id` `integer` _(обязательный)_\n\n- `idx` `integer` _(обязательный)_"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Таблицы (Grids)",
+      "item": [
+        {
+          "name": "Создать таблицу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids"
+              ]
+            },
+            "description": "Создать новую динамическую таблицу как ресурс страницы.\n\n`POST https://api.wiki.yandex.net/v1/grids`\n\n**Параметры тела запроса:**\n\n- `page` `PageIdentity` _(обязательный)_ — Идентификатор страницы\n\n- `title` `string` _(обязательный)_ — _Min length:_ `1` _Max length:_ `255`\n\n- `id` `integer` _(необязательный)_ — ID страницы. Обязателен `id` либо `slug`, при передаче обоих `id` имеет приоритет и `slug` игнорируется\n\n- `slug` `string` _(необязательный)_ — Адрес страницы (slug). Обязателен `id` либо `slug`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"example\",\n  \"page\": {\n    \"id\": 0,\n    \"slug\": \"example\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получить таблицу",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}"
+              ],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Дополнительные поля, через запятую; см. описание формата ответа."
+                },
+                {
+                  "key": "filter",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Отфильтровать строки; Например `[slug] ~ wiki AND [slug2]<32`"
+                },
+                {
+                  "key": "only_cols",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Вернуть только определенные колонки. Слаг через запятую"
+                },
+                {
+                  "key": "only_rows",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Вернуть только определенные ряды. ID через запятую"
+                },
+                {
+                  "key": "revision",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] integer. Загрузить старую версию динамической таблицы"
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] string. Отсортировать строки по колонкам; Например `slug, -slug2, slug3`"
+                }
+              ]
+            },
+            "description": "`GET https://api.wiki.yandex.net/v1/grids/{idx}`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Query-параметры:**\n\n- `fields` `string` _(необязательный)_ — Дополнительные поля, через запятую; см. описание формата ответа.\n\n- `filter` `string` _(необязательный)_ — Отфильтровать строки; Например `[slug] ~ wiki AND [slug2]<32`\n\n- `only_cols` `string` _(необязательный)_ — Вернуть только определенные колонки. Слаг через запятую\n\n- `only_rows` `string` _(необязательный)_ — Вернуть только определенные ряды. ID через запятую\n\n- `revision` `integer` _(необязательный)_ — Загрузить старую версию динамической таблицы\n\n- `sort` `string` _(необязательный)_ — Отсортировать строки по колонкам; Например `slug, -slug2, slug3`"
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить таблицу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}"
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/grids/{idx}`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `default_sort` `SortDirection` _(необязательный)_\n\n- `revision` `string` _(необязательный)_\n\n- `title` `string` _(необязательный)_ — _Min length:_ `1` _Max length:_ `255`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": \"example\",\n  \"title\": \"example\",\n  \"default_sort\": [\n    {}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить таблицу",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}"
+              ]
+            },
+            "description": "`DELETE https://api.wiki.yandex.net/v1/grids/{idx}`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_"
+          },
+          "response": []
+        },
+        {
+          "name": "Добавить строки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}/rows",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}",
+                "rows"
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/grids/{idx}/rows`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `rows` _(обязательный)_\n\n- `after_row_id` `string` _(необязательный)_\n\n- `position` `integer` _(необязательный)_\n\n- `revision` `string` _(необязательный)_\n\n- `cloud_uid` `string` _(необязательный)_ — Идентификатор пользователя в Яндекс Облаке\n\n- `uid` `string` _(необязательный)_ — Уникальный идентификатор пользователя (UID) в Яндексе\n\n- `username` `string` _(необязательный)_ — Логин пользователя",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": \"example\",\n  \"position\": 0,\n  \"after_row_id\": \"example\",\n  \"rows\": [\n    {}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить строки",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}/rows",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}",
+                "rows"
+              ]
+            },
+            "description": "`DELETE https://api.wiki.yandex.net/v1/grids/{idx}/rows`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `row_ids` `string]` _(обязательный)_ — _Min items:_ `1`\n\n- `revision` `string` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": \"example\",\n  \"row_ids\": [\n    \"example\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Добавить столбцы",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}/columns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}",
+                "columns"
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/grids/{idx}/columns`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `columns` `NewColumnSchema]` _(обязательный)_\n\n- `position` `integer` _(необязательный)_\n\n- `revision` `string` _(необязательный)_\n\n- `required` `boolean` _(обязательный)_ — Обязательность заполнения столбца\n\n- `slug` `string` _(обязательный)_ — Уникальный текстовый идентификатор столбца (используется в формулах и API)\n\n- `title` `string` _(обязательный)_ — Название столбца (отображается в интерфейсе) _Min length:_ `1` _Max length:_ `255`\n\n- `type` _(обязательный)_\n\n- `color` _(необязательный)_\n\n- `description` `string` _(необязательный)_ — Описание столбца _Max length:_ `1024`\n\n- `format` _(необязательный)_\n\n- `id` `string` _(необязательный)_ — Уникальный идентификатор столбца\n\n- `mark_rows` `boolean` _(необязательный)_ — Только для `checkbox`; Отмечает ряд как выполненный в интерфейсе\n\n- `multiple` `boolean` _(необязательный)_ — Только для `select` и `staff`; Включает множественный выбор\n\n- `pinned` _(необязательный)_\n\n- `select_options` `string]` _(необязательный)_ — Только для `select`; Задает варианты выбора\n\n- `ticket_field` _(необязательный)_\n\n- `width` `integer` _(необязательный)_ — Ширина столбца\n\n- `width_units` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": \"example\",\n  \"position\": 0,\n  \"columns\": [\n    {\n      \"id\": \"example\",\n      \"slug\": \"example\",\n      \"title\": \"example\",\n      \"type\": \"string\",\n      \"required\": true,\n      \"width\": 0,\n      \"width_units\": \"%\",\n      \"pinned\": \"left\",\n      \"color\": \"blue\",\n      \"multiple\": true,\n      \"format\": \"yfm\",\n      \"ticket_field\": \"assignee\",\n      \"select_options\": [\n        \"example\"\n      ],\n      \"mark_rows\": true,\n      \"description\": \"example\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить столбцы",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}/columns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}",
+                "columns"
+              ]
+            },
+            "description": "`DELETE https://api.wiki.yandex.net/v1/grids/{idx}/columns`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `column_slugs` `string]` _(обязательный)_\n\n- `revision` `string` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": \"example\",\n  \"column_slugs\": [\n    \"example\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить ячейки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}/cells",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}",
+                "cells"
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/grids/{idx}/cells`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `cells` `UpdateCellSchema]` _(обязательный)_\n\n- `revision` `string` _(необязательный)_\n\n- `cloud_uid` `string` _(необязательный)_ — Идентификатор пользователя в Яндекс Облаке\n\n- `uid` `string` _(необязательный)_ — Уникальный идентификатор пользователя (UID) в Яндексе\n\n- `username` `string` _(необязательный)_ — Логин пользователя\n\n- `column_slug` `string` _(обязательный)_\n\n- `row_id` `integer` _(обязательный)_\n\n- `value` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": \"example\",\n  \"cells\": [\n    {\n      \"row_id\": 0,\n      \"column_slug\": \"example\",\n      \"value\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Переместить строки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}/rows/move",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}",
+                "rows",
+                "move"
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/grids/{idx}/rows/move`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `row_id` `string` _(обязательный)_\n\n- `after_row_id` `string` _(необязательный)_\n\n- `position` `integer` _(необязательный)_\n\n- `revision` `string` _(необязательный)_\n\n- `rows_count` `integer` _(необязательный)_ — _Exclusive min:_ `false`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": \"example\",\n  \"position\": 0,\n  \"after_row_id\": \"example\",\n  \"row_id\": \"example\",\n  \"rows_count\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Переместить столбцы",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}/columns/move",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}",
+                "columns",
+                "move"
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/grids/{idx}/columns/move`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `column_slug` `string` _(обязательный)_\n\n- `position` `integer` _(обязательный)_\n\n- `columns_count` `integer` _(необязательный)_ — _Exclusive min:_ `false`\n\n- `revision` `string` _(необязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision\": \"example\",\n  \"position\": 0,\n  \"column_slug\": \"example\",\n  \"columns_count\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Копировать таблицу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grids/{{gridId}}/clone",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "grids",
+                "{{gridId}}",
+                "clone"
+              ]
+            },
+            "description": "`POST https://api.wiki.yandex.net/v1/grids/{idx}/clone`\n\n**Path-параметры:**\n\n- `idx` `string<uuid4>` _(обязательный)_\n\n**Параметры тела запроса:**\n\n- `target` `string` _(обязательный)_ — Слаг (slug) страницы, на которую нужно скопировать таблицу. Если страницы нет, она будет создана.\n\n- `title` `string` _(необязательный)_ — Если передан, название после копирования _Min length:_ `1` _Max length:_ `255`\n\n- `with_data` `boolean` _(необязательный)_ — _Default:_ `false`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"example\",\n  \"title\": \"example\",\n  \"with_data\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Сессии загрузки (Upload sessions)",
+      "item": [
+        {
+          "name": "Создать сессию загрузки файла",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/upload_sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "upload_sessions"
+              ]
+            },
+            "description": "Создает сессию для загрузки файла. Порядок загрузки файла:\n\n1. Создать сессию загрузки файла.\n2. Загрузить файл по частям с помощью метода [Загрузить фрагмент файла](https://yandex.ru/support/wiki/ru/upload_sessions__upload_part.md).\n3. Завершить сессию загрузки c помощью метода [Завершить сессию загрузки](https://yandex.ru/support/wiki/ru/upload_sessions__complete_multipart_upload.md).\n\nПосле завершения загрузки файл можно прикрепить к странице: [Добавить прикрепленный файл](https://yandex.ru/support/wiki/attachments/pagesattachments__attach_file.md).\n\n`POST https://api.wiki.yandex.net/v1/upload_sessions`\n\n**Параметры тела запроса:**\n\n- `file_name` `string` _(обязательный)_\n\n- `file_size` `integer` _(обязательный)_",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_name\": \"example\",\n  \"file_size\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Прервать все сессии загрузки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/upload_sessions/abort_active_uploads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "upload_sessions",
+                "abort_active_uploads"
+              ]
+            },
+            "description": "Отменить все активные сессии загрузки файлов пользователя, чтобы освободить квоту\n\n`POST https://api.wiki.yandex.net/v1/upload_sessions/abort_active_uploads`"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить сессии загрузки файлов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/upload_sessions/{{sessionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "upload_sessions",
+                "{{sessionId}}"
+              ]
+            },
+            "description": "Возвращает активные сессии загрузки файлов. [Как создать сессию загрузки файла](https://yandex.ru/support/wiki/ru/upload_sessions__create_upload_session.md)\n\n`GET https://api.wiki.yandex.net/v1/upload_sessions/{session_id}`\n\n**Path-параметры:**\n\n- `session_id` `string<uuid4>` _(обязательный)_"
+          },
+          "response": []
+        },
+        {
+          "name": "Загрузить фрагмент файла",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/upload_sessions/{{sessionId}}/upload_part?part_number=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "upload_sessions",
+                "{{sessionId}}",
+                "upload_part"
+              ],
+              "query": [
+                {
+                  "key": "part_number",
+                  "value": "",
+                  "disabled": false,
+                  "description": "[обязательный] integer. _Min value:_ `1` _Max value:_ `10000`"
+                }
+              ]
+            },
+            "description": "Позволяет загрузить файл по частям. Перед началом загрузки нужно создать сессию: [Создать сессию загрузки файла](https://yandex.ru/support/wiki/ru/upload_sessions__create_upload_session.md).\n\n- Используется тип `Content-Type: application/octet-stream`\n- Файл может быть разделен на части размером от 5 МБ до 16 МБ (кроме последней части). Части передаются в теле запроса.\n- Для первой части файла нужно указать параметр `part_number=1`, для каждой следующей части `part_number` увеличивается на единицу.\n- Части можно грузить параллельно и перезагружать при ошибке.\n\n`PUT https://api.wiki.yandex.net/v1/upload_sessions/{session_id}/upload_part`\n\n**Path-параметры:**\n\n- `session_id` `string<uuid4>` _(обязательный)_\n\n**Query-параметры:**\n\n- `part_number` `integer` _(обязательный)_ — _Min value:_ `1` _Max value:_ `10000`"
+          },
+          "response": []
+        },
+        {
+          "name": "Завершить сессию загрузки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/upload_sessions/{{sessionId}}/finish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "upload_sessions",
+                "{{sessionId}}",
+                "finish"
+              ]
+            },
+            "description": "Завершает сессию загрузки файла. [Как создать сессию загрузки файла](https://yandex.ru/support/wiki/ru/upload_sessions__create_upload_session.md)\n\n`POST https://api.wiki.yandex.net/v1/upload_sessions/{session_id}/finish`\n\n**Path-параметры:**\n\n- `session_id` `string<uuid4>` _(обязательный)_"
+          },
+          "response": []
+        },
+        {
+          "name": "Прервать сессию загрузки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/upload_sessions/{{sessionId}}/abort",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "upload_sessions",
+                "{{sessionId}}",
+                "abort"
+              ]
+            },
+            "description": "Отменяет загрузку файла. [Как создать сессию загрузки файла](https://yandex.ru/support/wiki/ru/upload_sessions__create_upload_session.md)\n\n`POST https://api.wiki.yandex.net/v1/upload_sessions/{session_id}/abort`\n\n**Path-параметры:**\n\n- `session_id` `string<uuid4>` _(обязательный)_"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Операции (Operations)",
+      "item": [
+        {
+          "name": "Получить статус операции копирования",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/operations/clone/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "operations",
+                "clone",
+                "{{taskId}}"
+              ]
+            },
+            "description": "`GET https://api.wiki.yandex.net/v1/operations/clone/{task_id}`\n\n**Path-параметры:**\n\n- `task_id` `string` _(обязательный)_"
+          },
+          "response": []
+        },
+        {
+          "name": "Получить статус операции копирования встроенной таблицы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/operations/clone_inline_grid/{{taskId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "operations",
+                "clone_inline_grid",
+                "{{taskId}}"
+              ]
+            },
+            "description": "`GET https://api.wiki.yandex.net/v1/operations/clone_inline_grid/{task_id}`\n\n**Path-параметры:**\n\n- `task_id` `string` _(обязательный)_"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Поиск (Search)",
+      "item": [
+        {
+          "name": "Поиск по Вики",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "description": "Поиск по тексту вики-страниц.\n\n`POST https://api.wiki.yandex.net/v1/search`\n\n**Параметры тела запроса:**\n\n- `query` `string` _(обязательный)_\n\n- `cursor` `integer` _(необязательный)_ — Курсор для получения страницы выдачи _Default:_ `1` _Min value:_ `1` _Max value:_ `500`\n\n- `filters` `SearchFilters` _(необязательный)_ — Условия поискового запроса.\n\n- `highlight` `boolean` _(необязательный)_ — Выделить в тексте фрагменты, совпадающие с запросом _Default:_ `false`\n\n- `limit` `integer` _(необязательный)_ — Число результатов на странице выдачи _Default:_ `10` _Min value:_ `1` _Max value:_ `50`\n\n- `order_by` _(необязательный)_\n\n- `cloud_uid` `string` _(необязательный)_ — Идентификатор пользователя в облаке\n\n- `uid` `string` _(необязательный)_ — Идентификатор пользователя\n\n- `from` `string<date-time>` _(необязательный)_\n\n- `to` `string<date-time>` _(необязательный)_\n\n- `authors` `UserIdentity]` _(необязательный)_\n\n- `cluster` `string` _(необязательный)_ — _Min length:_ `1` _Max length:_ `255`\n\n- `created_at` `DateInterval` _(необязательный)_\n\n- `modified_at` `DateInterval` _(необязательный)_\n\n- `show_obsolete` `boolean` _(необязательный)_ — _Default:_ `false`\n\n- `type` `SearchDocumentType` _(необязательный)_ — Тип ресурса для поиска. _Enum:_ `file`, `page`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"example\",\n  \"filters\": {\n    \"type\": \"file\",\n    \"authors\": [\n      {\n        \"uid\": \"example\",\n        \"cloud_uid\": \"example\"\n      }\n    ],\n    \"cluster\": \"example\",\n    \"created_at\": {\n      \"from\": \"2025-01-01T00:00:00Z\",\n      \"to\": \"2025-01-01T00:00:00Z\"\n    },\n    \"modified_at\": null,\n    \"show_obsolete\": false\n  },\n  \"cursor\": 1,\n  \"limit\": 10,\n  \"order_by\": \"relevancy\",\n  \"highlight\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Пользователи (Users)",
+      "item": [
+        {
+          "name": "Получить пользователя",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-Id",
+                "value": "{{orgId}}",
+                "type": "text",
+                "description": "Идентификатор организации Яндекс 360 для бизнеса. Обязателен. Используйте ЛИБО этот заголовок, ЛИБО X-Cloud-Org-Id."
+              },
+              {
+                "key": "X-Cloud-Org-Id",
+                "value": "{{cloudOrgId}}",
+                "type": "text",
+                "disabled": true,
+                "description": "Идентификатор организации Yandex Identity Hub (альтернатива X-Org-Id)."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            },
+            "description": "Возвращает информацию о текущем пользователе.\n\n`GET https://api.wiki.yandex.net/v1/users/me`"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

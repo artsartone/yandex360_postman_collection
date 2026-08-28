@@ -1,0 +1,328 @@
+{
+  "info": {
+    "_postman_id": "f8b18025-b36f-4383-a0dd-7a2e1215f886",
+    "name": "Яндекс Телемост API",
+    "description": "Коллекция запросов к **API Яндекс Телемоста**, сгенерированная из официальной OpenAPI-спецификации (https://yandex.ru/dev/telemost/doc/ru/ , спецификация: https://doc-static.yandex.net/dev/telemost/api-specification.yaml).\n\n### Хост\n`{{baseUrl}}` = `https://cloud-api.yandex.net/v1/telemost-api`\n\n### Авторизация\nЗаголовок `Authorization: OAuth {{oauthToken}}` — настроено на уровне коллекции. Токену нужны OAuth-скоупы с префиксом `telemost-api:` (см. описание каждого запроса). Получить токен: https://yandex.ru/dev/telemost/doc/ru/access .\n\n### Ограничение\nAPI Телемоста доступно только пользователям Яндекс 360 для бизнеса с аккаунтами на домене организации.\n\n### Переменные\nЗаполните `oauthToken`, `conferenceId`, `orgId`. Необязательные query-параметры по умолчанию отключены.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "OAuth {{oauthToken}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://cloud-api.yandex.net/v1/telemost-api"
+    },
+    {
+      "key": "oauthToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Видеовстречи и трансляции (Conferences)",
+      "item": [
+        {
+          "name": "Создать встречу или трансляцию",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/conferences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "conferences"
+              ]
+            },
+            "description": "Create video meeting with optional live stream. Requires oauth scope `telemost-api:conferences.create`\n\n`POST https://cloud-api.yandex.net/v1/telemost-api/conferences`\n\n**OAuth scope:** `telemost-api:conferences.create`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"access_level\": \"ORGANIZATION\",\n  \"live_stream\": {\n    \"access_level\": \"PUBLIC\",\n    \"title\": \"Example conference created via API\",\n    \"description\": \"Some description of example conference created via API\"\n  },\n  \"cohosts\": [\n    {\n      \"email\": \"admin1@yandex.ru\"\n    },\n    {\n      \"email\": \"admin2@org.com\"\n    },\n    {\n      \"email\": \"admin3@yandex.ru\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Просмотреть информацию о встрече",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/conferences/{{conferenceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "conferences",
+                "{{conferenceId}}"
+              ]
+            },
+            "description": "Read conference data. Requires oauth scope `telemost-api:conferences.read`\n\n`GET https://cloud-api.yandex.net/v1/telemost-api/conferences/{id}`\n\n**Path-параметры:**\n\n- `conferenceId` `string` _(обязательный)_\n\n**OAuth scope:** `telemost-api:conferences.read`"
+          },
+          "response": []
+        },
+        {
+          "name": "Изменить встречу или трансляцию",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/conferences/{{conferenceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "conferences",
+                "{{conferenceId}}"
+              ]
+            },
+            "description": "Update conference or live stream. Requires oauth scope `telemost-api:conferences.update`\n\n`PATCH https://cloud-api.yandex.net/v1/telemost-api/conferences/{id}`\n\n**Path-параметры:**\n\n- `conferenceId` `string` _(обязательный)_\n\n**OAuth scope:** `telemost-api:conferences.update`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"live_stream\": {\n    \"access_level\": \"PUBLIC\",\n    \"title\": \"Example conference created via API\",\n    \"description\": \"Some description of example conference created via API\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Список соорганизаторов (Cohosts)",
+      "item": [
+        {
+          "name": "Просмотреть список соорганизаторов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/conferences/{{conferenceId}}/cohosts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "conferences",
+                "{{conferenceId}}",
+                "cohosts"
+              ],
+              "query": [
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true,
+                  "description": "[необязательный] integer"
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "disabled": true,
+                  "description": "[необязательный] integer"
+                }
+              ]
+            },
+            "description": "Read conference cohosts. Requires oauth scope `telemost-api:conferences.read`\n\n`GET https://cloud-api.yandex.net/v1/telemost-api/conferences/{id}/cohosts`\n\n**Path-параметры:**\n\n- `conferenceId` `string` _(обязательный)_\n\n**Query-параметры:**\n\n- `offset` `integer` _(необязательный)_\n\n- `limit` `integer` _(необязательный)_\n\n**OAuth scope:** `telemost-api:conferences.read`"
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить список соорганизаторов",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/conferences/{{conferenceId}}/cohosts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "conferences",
+                "{{conferenceId}}",
+                "cohosts"
+              ]
+            },
+            "description": "Update conference cohosts exclusively. Requires oauth scope `telemost-api:conferences.update`\n\n`PUT https://cloud-api.yandex.net/v1/telemost-api/conferences/{id}/cohosts`\n\n**Path-параметры:**\n\n- `conferenceId` `string` _(обязательный)_\n\n**OAuth scope:** `telemost-api:conferences.update`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cohosts\": [\n    {\n      \"email\": \"user@yandex.ru\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Добавить соорганизаторов в список",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/conferences/{{conferenceId}}/cohosts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "conferences",
+                "{{conferenceId}}",
+                "cohosts"
+              ]
+            },
+            "description": "Add conference cohosts. Requires oauth scope `telemost-api:conferences.update`\n\n`PATCH https://cloud-api.yandex.net/v1/telemost-api/conferences/{id}/cohosts`\n\n**Path-параметры:**\n\n- `conferenceId` `string` _(обязательный)_\n\n**OAuth scope:** `telemost-api:conferences.update`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cohosts\": [\n    {\n      \"email\": \"cohost1@yandex.ru\"\n    },\n    {\n      \"email\": \"cohost2@yandex.ru\"\n    },\n    {\n      \"email\": \"cohost3@yandex.ru\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить соорганизаторов из списка",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/conferences/{{conferenceId}}/cohosts?cohost_emails=user1@example.com,user2@example.com",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "conferences",
+                "{{conferenceId}}",
+                "cohosts"
+              ],
+              "query": [
+                {
+                  "key": "cohost_emails",
+                  "value": "user1@example.com,user2@example.com",
+                  "disabled": false,
+                  "description": "[обязательный] array<string> (через запятую)"
+                }
+              ]
+            },
+            "description": "Remove conference cohosts. Requires oauth scope `telemost-api:conferences.update`\n\n`DELETE https://cloud-api.yandex.net/v1/telemost-api/conferences/{id}/cohosts`\n\n**Path-параметры:**\n\n- `conferenceId` `string` _(обязательный)_\n\n**Query-параметры:**\n\n- `cohost_emails` `array` _(обязательный)_\n\n**OAuth scope:** `telemost-api:conferences.update`"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Настройки по умолчанию (Settings)",
+      "item": [
+        {
+          "name": "Просмотреть настройки по умолчанию",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizations/{{orgId}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizations",
+                "{{orgId}}",
+                "settings"
+              ]
+            },
+            "description": "Read organization settings to be applied to new conference. Requires oauth scope `telemost-api:conferences.read`\n\n`GET https://cloud-api.yandex.net/v1/telemost-api/organizations/{org_id}/settings`\n\n**Path-параметры:**\n\n- `orgId` `number` _(обязательный)_\n\n**OAuth scope:** `telemost-api:conferences.read`"
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить настройки по умолчанию",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/organizations/{{orgId}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizations",
+                "{{orgId}}",
+                "settings"
+              ]
+            },
+            "description": "Update organization settings to be applied to new conference. Requires oauth scope `telemost-api:conferences.update`\n\n`PUT https://cloud-api.yandex.net/v1/telemost-api/organizations/{org_id}/settings`\n\n**Path-параметры:**\n\n- `orgId` `number` _(обязательный)_\n\n**OAuth scope:** `telemost-api:conferences.update`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"waiting_room_level_adhoc\": {\n    \"value\": \"PUBLIC\"\n  },\n  \"waiting_room_level_calendar\": {\n    \"value\": \"PUBLIC\"\n  },\n  \"cloud_recording_email_receivers\": {\n    \"value\": [\n      \"OWNER\"\n    ]\n  },\n  \"cloud_recording_allowed_roles\": {\n    \"value\": [\n      \"OWNER\"\n    ]\n  },\n  \"summarization_email_receivers\": {\n    \"value\": [\n      \"OWNER\"\n    ]\n  },\n  \"summarization_allowed_roles\": {\n    \"value\": [\n      \"OWNER\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

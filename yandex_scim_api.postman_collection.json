@@ -1,0 +1,505 @@
+{
+  "info": {
+    "_postman_id": "8c503234-24da-4b66-b649-bfc20acf6df8",
+    "name": "Яндекс 360 SCIM API",
+    "description": "Коллекция запросов к **SCIM API Яндекс 360** (автоматическая синхронизация пользователей и групп, SCIM 2.0). Хост подтверждён по документации Яндекс 360 для бизнеса.\n\n### Хост\n`{{baseUrl}}` = `https://{{domainId}}.scim-api.passport.yandex.net/v2`\nИдентификатор домена задаётся **поддоменом** — заполните переменную `domainId`.\n\n### Авторизация\n`Authorization: Bearer {{scimToken}}` — настроено на уровне коллекции (тип Bearer Token). Токен SCIM и идентификатор домена берутся в кабинете организации: https://yandex.ru/support/yandex-360/business/admin/ru/scim-setup .\n\n### Переменные\nЗаполните `domainId`, `scimToken`; для операций с конкретными ресурсами — `userId`, `groupId`.\n\n### Параметры\nНеобязательные query-параметры (`filter`, `startIndex`, `count` и др.) по умолчанию отключены. Тела запросов — по стандарту SCIM 2.0 (User, Group, PatchOp).\n\n> Примечание: методы Users/Groups (CRUD) и служебные эндпоинты приведены по стандарту SCIM 2.0. В документации Яндекс 360 напрямую показаны получение списка пользователей и PATCH; остальные — стандартные для SCIM-провайдера.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{scimToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://{{domainId}}.scim-api.passport.yandex.net/v2"
+    },
+    {
+      "key": "domainId",
+      "value": ""
+    },
+    {
+      "key": "scimToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Пользователи (Users)",
+      "item": [
+        {
+          "name": "Получить список пользователей",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Users"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "userName eq \"user@example.com\"",
+                  "disabled": true,
+                  "description": "[необязательный] Фильтр SCIM, например: userName eq \"user@example.com\""
+                },
+                {
+                  "key": "startIndex",
+                  "value": "1",
+                  "disabled": true,
+                  "description": "[необязательный] Индекс первого элемента выборки (нумерация с 1)"
+                },
+                {
+                  "key": "count",
+                  "value": "50",
+                  "disabled": true,
+                  "description": "[необязательный] Количество элементов на странице"
+                },
+                {
+                  "key": "attributes",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых атрибутов через запятую"
+                },
+                {
+                  "key": "excludedAttributes",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список исключаемых атрибутов через запятую"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Атрибут для сортировки"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Порядок сортировки: ascending или descending"
+                }
+              ]
+            },
+            "description": "Возвращает список пользователей с постраничной навигацией и фильтрацией (SCIM 2.0).\n\n`GET https://{{domainId}}.scim-api.passport.yandex.net/v2/Users`\n\n**Query-параметры:**\n\n- `filter` _(необязательный)_ — Фильтр SCIM, например: userName eq \"user@example.com\"\n\n- `startIndex` _(необязательный)_ — Индекс первого элемента выборки (нумерация с 1)\n\n- `count` _(необязательный)_ — Количество элементов на странице\n\n- `attributes` _(необязательный)_ — Список возвращаемых атрибутов через запятую\n\n- `excludedAttributes` _(необязательный)_ — Список исключаемых атрибутов через запятую\n\n- `sortBy` _(необязательный)_ — Атрибут для сортировки\n\n- `sortOrder` _(необязательный)_ — Порядок сортировки: ascending или descending"
+          },
+          "response": []
+        },
+        {
+          "name": "Создать пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/scim+json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Users"
+              ]
+            },
+            "description": "Создаёт нового пользователя. Тело — ресурс User по стандарту SCIM 2.0.\n\n`POST https://{{domainId}}.scim-api.passport.yandex.net/v2/Users`\n\n**Тело запроса:** JSON по стандарту SCIM 2.0 (см. вкладку Body).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemas\": [\n    \"urn:ietf:params:scim:schemas:core:2.0:User\"\n  ],\n  \"userName\": \"user@example.com\",\n  \"externalId\": \"S-1-5-21-000000000-0000000000-0000000000-1001\",\n  \"name\": {\n    \"givenName\": \"Иван\",\n    \"familyName\": \"Иванов\",\n    \"formatted\": \"Иван Иванов\"\n  },\n  \"displayName\": \"Иван Иванов\",\n  \"emails\": [\n    {\n      \"value\": \"user@example.com\",\n      \"type\": \"work\",\n      \"primary\": true\n    }\n  ],\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получить пользователя",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Возвращает параметры пользователя по его id.\n\n`GET https://{{domainId}}.scim-api.passport.yandex.net/v2/Users/{{userId}}`\n\n**Path-параметры:**\n\n- `userId` _(обязательный)_ — Идентификатор пользователя (id из SCIM/Яндекс 360)"
+          },
+          "response": []
+        },
+        {
+          "name": "Заменить пользователя (полностью)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/scim+json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Полностью заменяет ресурс пользователя (PUT). Передаются все атрибуты.\n\n`PUT https://{{domainId}}.scim-api.passport.yandex.net/v2/Users/{{userId}}`\n\n**Path-параметры:**\n\n- `userId` _(обязательный)_ — Идентификатор пользователя\n\n**Тело запроса:** JSON по стандарту SCIM 2.0 (см. вкладку Body).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemas\": [\n    \"urn:ietf:params:scim:schemas:core:2.0:User\"\n  ],\n  \"id\": \"{{userId}}\",\n  \"userName\": \"user@example.com\",\n  \"externalId\": \"S-1-5-21-000000000-0000000000-0000000000-1001\",\n  \"name\": {\n    \"givenName\": \"Иван\",\n    \"familyName\": \"Иванов\",\n    \"formatted\": \"Иван Иванов\"\n  },\n  \"displayName\": \"Иван Иванов\",\n  \"emails\": [\n    {\n      \"value\": \"user@example.com\",\n      \"type\": \"work\",\n      \"primary\": true\n    }\n  ],\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Изменить пользователя (PatchOp)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/scim+json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Частично изменяет пользователя операциями SCIM PatchOp (add/replace/remove).\n\n`PATCH https://{{domainId}}.scim-api.passport.yandex.net/v2/Users/{{userId}}`\n\n**Path-параметры:**\n\n- `userId` _(обязательный)_ — Идентификатор пользователя\n\n**Тело запроса:** JSON по стандарту SCIM 2.0 (см. вкладку Body).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemas\": [\n    \"urn:ietf:params:scim:api:messages:2.0:PatchOp\"\n  ],\n  \"Operations\": [\n    {\n      \"op\": \"replace\",\n      \"path\": \"userName\",\n      \"value\": \"new-user@example.com\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить пользователя",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Удаляет (деактивирует) пользователя.\n\n`DELETE https://{{domainId}}.scim-api.passport.yandex.net/v2/Users/{{userId}}`\n\n**Path-параметры:**\n\n- `userId` _(обязательный)_ — Идентификатор пользователя"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Группы (Groups)",
+      "item": [
+        {
+          "name": "Получить список групп",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Groups"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "userName eq \"user@example.com\"",
+                  "disabled": true,
+                  "description": "[необязательный] Фильтр SCIM, например: userName eq \"user@example.com\""
+                },
+                {
+                  "key": "startIndex",
+                  "value": "1",
+                  "disabled": true,
+                  "description": "[необязательный] Индекс первого элемента выборки (нумерация с 1)"
+                },
+                {
+                  "key": "count",
+                  "value": "50",
+                  "disabled": true,
+                  "description": "[необязательный] Количество элементов на странице"
+                },
+                {
+                  "key": "attributes",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список возвращаемых атрибутов через запятую"
+                },
+                {
+                  "key": "excludedAttributes",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Список исключаемых атрибутов через запятую"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Атрибут для сортировки"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "",
+                  "disabled": true,
+                  "description": "[необязательный] Порядок сортировки: ascending или descending"
+                }
+              ]
+            },
+            "description": "Возвращает список групп с постраничной навигацией и фильтрацией (SCIM 2.0).\n\n`GET https://{{domainId}}.scim-api.passport.yandex.net/v2/Groups`\n\n**Query-параметры:**\n\n- `filter` _(необязательный)_ — Фильтр SCIM, например: userName eq \"user@example.com\"\n\n- `startIndex` _(необязательный)_ — Индекс первого элемента выборки (нумерация с 1)\n\n- `count` _(необязательный)_ — Количество элементов на странице\n\n- `attributes` _(необязательный)_ — Список возвращаемых атрибутов через запятую\n\n- `excludedAttributes` _(необязательный)_ — Список исключаемых атрибутов через запятую\n\n- `sortBy` _(необязательный)_ — Атрибут для сортировки\n\n- `sortOrder` _(необязательный)_ — Порядок сортировки: ascending или descending"
+          },
+          "response": []
+        },
+        {
+          "name": "Создать группу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/scim+json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Groups"
+              ]
+            },
+            "description": "Создаёт новую группу. Тело — ресурс Group по стандарту SCIM 2.0.\n\n`POST https://{{domainId}}.scim-api.passport.yandex.net/v2/Groups`\n\n**Тело запроса:** JSON по стандарту SCIM 2.0 (см. вкладку Body).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemas\": [\n    \"urn:ietf:params:scim:schemas:core:2.0:Group\"\n  ],\n  \"displayName\": \"Отдел разработки\",\n  \"externalId\": \"group-external-id\",\n  \"members\": [\n    {\n      \"value\": \"{{userId}}\",\n      \"display\": \"user@example.com\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Получить группу",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Groups/{{groupId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Groups",
+                "{{groupId}}"
+              ]
+            },
+            "description": "Возвращает параметры группы по её id.\n\n`GET https://{{domainId}}.scim-api.passport.yandex.net/v2/Groups/{{groupId}}`\n\n**Path-параметры:**\n\n- `groupId` _(обязательный)_ — Идентификатор группы"
+          },
+          "response": []
+        },
+        {
+          "name": "Заменить группу (полностью)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/scim+json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Groups/{{groupId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Groups",
+                "{{groupId}}"
+              ]
+            },
+            "description": "Полностью заменяет ресурс группы (PUT).\n\n`PUT https://{{domainId}}.scim-api.passport.yandex.net/v2/Groups/{{groupId}}`\n\n**Path-параметры:**\n\n- `groupId` _(обязательный)_ — Идентификатор группы\n\n**Тело запроса:** JSON по стандарту SCIM 2.0 (см. вкладку Body).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemas\": [\n    \"urn:ietf:params:scim:schemas:core:2.0:Group\"\n  ],\n  \"id\": \"{{groupId}}\",\n  \"displayName\": \"Отдел разработки\",\n  \"members\": [\n    {\n      \"value\": \"{{userId}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Изменить группу (PatchOp)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/scim+json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Groups/{{groupId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Groups",
+                "{{groupId}}"
+              ]
+            },
+            "description": "Изменяет группу операциями SCIM PatchOp — добавление/удаление участников.\n\n`PATCH https://{{domainId}}.scim-api.passport.yandex.net/v2/Groups/{{groupId}}`\n\n**Path-параметры:**\n\n- `groupId` _(обязательный)_ — Идентификатор группы\n\n**Тело запроса:** JSON по стандарту SCIM 2.0 (см. вкладку Body).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemas\": [\n    \"urn:ietf:params:scim:api:messages:2.0:PatchOp\"\n  ],\n  \"Operations\": [\n    {\n      \"op\": \"add\",\n      \"path\": \"members\",\n      \"value\": [\n        {\n          \"value\": \"{{userId}}\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить группу",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Groups/{{groupId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Groups",
+                "{{groupId}}"
+              ]
+            },
+            "description": "Удаляет группу.\n\n`DELETE https://{{domainId}}.scim-api.passport.yandex.net/v2/Groups/{{groupId}}`\n\n**Path-параметры:**\n\n- `groupId` _(обязательный)_ — Идентификатор группы"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Служебные эндпоинты (Discovery)",
+      "item": [
+        {
+          "name": "Конфигурация поставщика услуг",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ServiceProviderConfig",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ServiceProviderConfig"
+              ]
+            },
+            "description": "Стандартный эндпоинт SCIM 2.0: возможности сервера (пагинация, фильтры, PatchOp и т. п.).\n\n`GET https://{{domainId}}.scim-api.passport.yandex.net/v2/ServiceProviderConfig`"
+          },
+          "response": []
+        },
+        {
+          "name": "Типы ресурсов (ResourceTypes)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ResourceTypes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ResourceTypes"
+              ]
+            },
+            "description": "Стандартный эндпоинт SCIM 2.0: поддерживаемые типы ресурсов (User, Group).\n\n`GET https://{{domainId}}.scim-api.passport.yandex.net/v2/ResourceTypes`"
+          },
+          "response": []
+        },
+        {
+          "name": "Схемы (Schemas)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/Schemas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Schemas"
+              ]
+            },
+            "description": "Стандартный эндпоинт SCIM 2.0: описание схем атрибутов ресурсов.\n\n`GET https://{{domainId}}.scim-api.passport.yandex.net/v2/Schemas`"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

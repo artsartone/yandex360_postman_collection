@@ -1,0 +1,575 @@
+{
+  "info": {
+    "_postman_id": "332244e1-de5c-446c-b984-fcbc72f2c23a",
+    "name": "Яндекс Календарь (CalDAV)",
+    "description": "Коллекция запросов к **CalDAV Яндекс Календаря** (`caldav.yandex.ru`). Протокол CalDAV (RFC 4791) поверх WebDAV/HTTP: используются методы `PROPFIND`, `REPORT`, `MKCALENDAR`, `PROPPATCH`, `PUT`, `DELETE`, `OPTIONS`.\n\n### Хост\n`{{baseUrl}}` = `https://caldav.yandex.ru`. Папка календарей — `/calendars/{{login}}/`.\n\n### Авторизация\n**Basic-аутентификация** (настроена на уровне коллекции): логин `{{login}}` (например, `user@yandex.ru`) и **пароль приложения** `{{appPassword}}`.\n⚠️ Нужен именно **пароль приложения** для Календаря (создаётся в Яндекс ID → Пароли приложений), а не основной пароль аккаунта. При включённой 2FA это обязательно.\n\n### Порядок работы\n1. **Обнаружение** — найдите principal и папку календарей, затем получите список календарей (в ответе будут имена коллекций для переменной `calendarId`).\n2. **Календари** — свойства, создание, переименование, удаление.\n3. **Чтение событий** — выборка за период (calendar-query), по ссылкам (multiget), синхронизация (sync-collection), занятость (free-busy).\n4. **Изменение событий** — создание/обновление (PUT iCalendar) и удаление.\n\n### Переменные\n`login`, `appPassword`, `calendarId`, `eventUid` — заполните в окружении.\n\n### Заголовки\n`Depth` (0/1) — для PROPFIND/REPORT; `Content-Type` — `application/xml` для WebDAV-запросов и `text/calendar` для событий.\n\n> Примечание: CalDAV — стандарт (RFC 4791/4918). Точный набор поддерживаемых REPORT-запросов зависит от реализации Яндекса; базовые PROPFIND/calendar-query/PUT/DELETE поддерживаются.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{login}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{appPassword}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://caldav.yandex.ru"
+    },
+    {
+      "key": "login",
+      "value": ""
+    },
+    {
+      "key": "calendarId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Обнаружение (Discovery)",
+      "item": [
+        {
+          "name": "OPTIONS — возможности сервера",
+          "request": {
+            "method": "OPTIONS",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}"
+              ]
+            },
+            "description": "Возвращает поддерживаемые методы и возможности CalDAV в заголовках `Allow` и `DAV`."
+          },
+          "response": []
+        },
+        {
+          "name": "PROPFIND — текущий пользователь (principal)",
+          "request": {
+            "method": "PROPFIND",
+            "header": [
+              {
+                "key": "Depth",
+                "value": "0",
+                "type": "text",
+                "description": "Глубина обхода коллекции (0 — только ресурс, 1 — вложенные)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            },
+            "description": "Обнаружение URL текущего пользователя (`current-user-principal`).",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<d:propfind xmlns:d=\"DAV:\">\n  <d:prop>\n    <d:current-user-principal/>\n    <d:principal-URL/>\n  </d:prop>\n</d:propfind>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PROPFIND — домашняя папка календарей",
+          "request": {
+            "method": "PROPFIND",
+            "header": [
+              {
+                "key": "Depth",
+                "value": "0",
+                "type": "text",
+                "description": "Глубина обхода коллекции (0 — только ресурс, 1 — вложенные)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/principals/users/{{login}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "principals",
+                "users",
+                "{{login}}"
+              ]
+            },
+            "description": "Возвращает `calendar-home-set` — путь к папке календарей пользователя. Если путь principal отличается — возьмите его из предыдущего запроса.",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<d:propfind xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\">\n  <d:prop>\n    <d:displayname/>\n    <c:calendar-home-set/>\n    <c:calendar-user-address-set/>\n  </d:prop>\n</d:propfind>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PROPFIND — список календарей",
+          "request": {
+            "method": "PROPFIND",
+            "header": [
+              {
+                "key": "Depth",
+                "value": "1",
+                "type": "text",
+                "description": "Глубина обхода коллекции (0 — только ресурс, 1 — вложенные)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}"
+              ]
+            },
+            "description": "Список календарей пользователя с их свойствами (displayname, ctag, sync-token, цвет, типы компонентов).",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<d:propfind xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\"\n            xmlns:cs=\"http://calendarserver.org/ns/\" xmlns:ic=\"http://apple.com/ns/ical/\">\n  <d:prop>\n    <d:resourcetype/>\n    <d:displayname/>\n    <cs:getctag/>\n    <d:sync-token/>\n    <c:supported-calendar-component-set/>\n    <ic:calendar-color/>\n  </d:prop>\n</d:propfind>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Календари (Calendars)",
+      "item": [
+        {
+          "name": "PROPFIND — свойства календаря",
+          "request": {
+            "method": "PROPFIND",
+            "header": [
+              {
+                "key": "Depth",
+                "value": "0",
+                "type": "text",
+                "description": "Глубина обхода коллекции (0 — только ресурс, 1 — вложенные)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}"
+              ]
+            },
+            "description": "Свойства конкретного календаря. `calendarId` — имя коллекции календаря из списка календарей.",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<d:propfind xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\" xmlns:cs=\"http://calendarserver.org/ns/\">\n  <d:prop>\n    <d:displayname/>\n    <d:resourcetype/>\n    <cs:getctag/>\n    <d:sync-token/>\n    <c:supported-calendar-component-set/>\n  </d:prop>\n</d:propfind>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MKCALENDAR — создать календарь",
+          "request": {
+            "method": "MKCALENDAR",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{newCalendarId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{newCalendarId}}"
+              ]
+            },
+            "description": "Создаёт новый календарь. Тело — MKCALENDAR XML (displayname, цвет, набор компонентов).",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<c:mkcalendar xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\" xmlns:ic=\"http://apple.com/ns/ical/\">\n  <d:set>\n    <d:prop>\n      <d:displayname>Новый календарь</d:displayname>\n      <c:calendar-description>Создан через CalDAV</c:calendar-description>\n      <ic:calendar-color>#0E61B9FF</ic:calendar-color>\n      <c:supported-calendar-component-set>\n        <c:comp name=\"VEVENT\"/>\n      </c:supported-calendar-component-set>\n    </d:prop>\n  </d:set>\n</c:mkcalendar>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PROPPATCH — изменить свойства календаря",
+          "request": {
+            "method": "PROPPATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}"
+              ]
+            },
+            "description": "Изменяет свойства календаря (переименование, цвет).",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<d:propertyupdate xmlns:d=\"DAV:\" xmlns:ic=\"http://apple.com/ns/ical/\">\n  <d:set>\n    <d:prop>\n      <d:displayname>Переименованный календарь</d:displayname>\n      <ic:calendar-color>#E01B24FF</ic:calendar-color>\n    </d:prop>\n  </d:set>\n</d:propertyupdate>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE — удалить календарь",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}"
+              ]
+            },
+            "description": "Удаляет календарь целиком."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Чтение событий (Read)",
+      "item": [
+        {
+          "name": "REPORT calendar-query — события за период",
+          "request": {
+            "method": "REPORT",
+            "header": [
+              {
+                "key": "Depth",
+                "value": "1",
+                "type": "text",
+                "description": "Глубина обхода коллекции (0 — только ресурс, 1 — вложенные)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}"
+              ]
+            },
+            "description": "Возвращает события (VEVENT) в заданном диапазоне дат вместе с их iCalendar-данными и etag.",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<c:calendar-query xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\">\n  <d:prop>\n    <d:getetag/>\n    <c:calendar-data/>\n  </d:prop>\n  <c:filter>\n    <c:comp-filter name=\"VCALENDAR\">\n      <c:comp-filter name=\"VEVENT\">\n        <c:time-range start=\"20250101T000000Z\" end=\"20251231T235959Z\"/>\n      </c:comp-filter>\n    </c:comp-filter>\n  </c:filter>\n</c:calendar-query>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REPORT calendar-multiget — события по ссылкам",
+          "request": {
+            "method": "REPORT",
+            "header": [
+              {
+                "key": "Depth",
+                "value": "1",
+                "type": "text",
+                "description": "Глубина обхода коллекции (0 — только ресурс, 1 — вложенные)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}"
+              ]
+            },
+            "description": "Возвращает данные конкретных событий по списку их href.",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<c:calendar-multiget xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\">\n  <d:prop>\n    <d:getetag/>\n    <c:calendar-data/>\n  </d:prop>\n  <d:href>/calendars/{{login}}/{{calendarId}}/{{eventUid}}.ics</d:href>\n</c:calendar-multiget>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REPORT sync-collection — инкрементальная синхронизация",
+          "request": {
+            "method": "REPORT",
+            "header": [
+              {
+                "key": "Depth",
+                "value": "0",
+                "type": "text",
+                "description": "Глубина обхода коллекции (0 — только ресурс, 1 — вложенные)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}"
+              ]
+            },
+            "description": "Возвращает изменения с момента предыдущего `sync-token` (пустой токен — первичная синхронизация).",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<d:sync-collection xmlns:d=\"DAV:\">\n  <d:sync-token/>\n  <d:sync-level>1</d:sync-level>\n  <d:prop>\n    <d:getetag/>\n  </d:prop>\n</d:sync-collection>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REPORT free-busy-query — занятость",
+          "request": {
+            "method": "REPORT",
+            "header": [
+              {
+                "key": "Depth",
+                "value": "1",
+                "type": "text",
+                "description": "Глубина обхода коллекции (0 — только ресурс, 1 — вложенные)."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}"
+              ]
+            },
+            "description": "Возвращает информацию о занятости (free/busy) в указанном диапазоне.",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<c:free-busy-query xmlns:c=\"urn:ietf:params:xml:ns:caldav\">\n  <c:time-range start=\"20250101T000000Z\" end=\"20250102T000000Z\"/>\n</c:free-busy-query>\n",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET — получить событие (.ics)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/{{eventUid}}.ics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}",
+                "{{eventUid}}.ics"
+              ]
+            },
+            "description": "Возвращает одно событие в формате iCalendar."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Изменение событий (Write)",
+      "item": [
+        {
+          "name": "PUT — создать/изменить событие",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/calendar; charset=utf-8",
+                "type": "text"
+              },
+              {
+                "key": "If-None-Match",
+                "value": "*",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/{{eventUid}}.ics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}",
+                "{{eventUid}}.ics"
+              ]
+            },
+            "description": "Создаёт или обновляет событие. Тело — iCalendar (VEVENT). Заголовок `If-None-Match: *` (отключён) гарантирует создание только нового события; для обновления используйте `If-Match: <etag>`.",
+            "body": {
+              "mode": "raw",
+              "raw": "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Postman//Yandex CalDAV//RU\nCALSCALE:GREGORIAN\nBEGIN:VEVENT\nUID:{{eventUid}}\nDTSTAMP:20250101T120000Z\nDTSTART:20250115T090000Z\nDTEND:20250115T100000Z\nSUMMARY:Встреча по проекту\nDESCRIPTION:Обсуждение задач и планов\nLOCATION:Переговорная 1\nSTATUS:CONFIRMED\nEND:VEVENT\nEND:VCALENDAR\n",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE — удалить событие",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/calendars/{{login}}/{{calendarId}}/{{eventUid}}.ics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calendars",
+                "{{login}}",
+                "{{calendarId}}",
+                "{{eventUid}}.ics"
+              ]
+            },
+            "description": "Удаляет событие по его .ics-адресу."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
